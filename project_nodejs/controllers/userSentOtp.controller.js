@@ -37,13 +37,13 @@ const sendOTP = async (req, res) => {
     const transporter = nodemailer.createTransport({
       service: "gmail",
       auth: {
-        user: "Vothanarern@gmail.com",
-        pass: "ezhr tkbv meqp iige", // Use environment variable for security
+        user:process.env.EMAIL_USER|| "Vothanarern@gmail.com",
+        pass: process.env.SEND_PASS || "ezhr tkbv meqp iige", // Use environment variable for security
       },
     });
 
     const mailOptions = {
-      from: "Vothanarern@gmail.com",
+      from: process.env.EMAIL_USER || "Vothanarern@gmail.com",
       to: username,
       subject: "OTP Verification",
       text: `Your OTP is: ${otp}`,
