@@ -12,8 +12,7 @@ module.exports = (sequelize, DataTypes) => {
     static associate(models) {
       // define association here
       Staff.belongsTo(models.Room, { 
-        foreignKey: 'room_id', 
-        resourceKey: 'id',
+        foreignKey: 'room_id',
         as: 'room'
       });
     }
