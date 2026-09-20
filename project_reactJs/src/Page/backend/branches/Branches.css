@@ -1,7 +1,7 @@
-
 body.light-mode .dashboard-container .header-card {
   background: #f1f3f6;
 }
+
 body.dark-mode .dashboard-container .header-card {
   /* background: #0f172a; */
   background: #172036;
@@ -159,7 +159,8 @@ body.dark-mode .dashboard-container .header-card {
   justify-content: space-between;
   box-sizing: border-box;
 }
-.room-card:hover{
+
+.room-card:hover {
   cursor: pointer;
 }
 
@@ -372,7 +373,7 @@ body.dark-mode .dashboard-container .header-card {
   background-color: #6b7280;
 }
 
-.status-pill.badge-block{
+.status-pill.badge-block {
   background-color: #374151;
 }
 
@@ -456,11 +457,13 @@ body.dark-mode .dashboard-container .header-card {
   background-color: #056c46e8;
   color: #ffffff;
 }
+
 .btn-cleaning-active {
   background-color: #e0f7fa;
   color: #00838f;
   border-color: #b2ebf2;
 }
+
 .btn-cleaning {
   background-color: #036f79;
   color: #ffffff;
@@ -471,6 +474,7 @@ body.dark-mode .dashboard-container .header-card {
   color: #475569;
   border-color: #cbd5e1;
 }
+
 .btn-maintenance {
   background-color: #475569;
   color: #ffffff;
@@ -498,6 +502,7 @@ body.dark-mode .dashboard-container .header-card {
   background-color: #d97706;
   color: #ffffff;
 }
+
 .btn-occupied-active {
   background-color: #ff0000;
   color: #c1c1bf;
@@ -508,6 +513,7 @@ body.dark-mode .dashboard-container .header-card {
   background-color: #a80606;
   color: #e0d8d8;
 }
+
 .amenities-list {
   display: flex;
   gap: 8px;
@@ -535,21 +541,25 @@ body.dark-mode .dashboard-container .floor-btn,
 body.dark-mode .dashboard-container .room-card {
   color: #ffffff;
 }
-body.dark-mode .dashboard-container .header-card .title-icon{
+
+body.dark-mode .dashboard-container .header-card .title-icon {
   color: #3a3a3b;
 }
+
 body.dark-mode .dashboard-container .header-card .floor-btn.active {
   background-color: #c5c9c7c2;
 }
 
 
-.guest-info1{
+.guest-info1 {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
   gap: 10px;
   margin-bottom: 10px;
 }
-.guest-info1 div input, select{
+
+.guest-info1 div input,
+select {
   width: 100%;
   padding: 5px 10px;
   border-radius: 8px;
@@ -557,39 +567,40 @@ body.dark-mode .dashboard-container .header-card .floor-btn.active {
   background-color: #878e9218;
 }
 
-.guest-info1 div input:focus, select:focus{
+.guest-info1 div input:focus,
+select:focus {
   outline: none;
   border-color: #92969c;
   box-shadow: 0 0 0 2px rgba(22, 119, 255, 0.2);
 }
 
-.guest-info1 div input::placeholder{
+.guest-info1 div input::placeholder {
   font-size: 0.9rem;
 }
 
-.guest-info1 div select{
+.guest-info1 div select {
   cursor: pointer;
 }
 
-.guest-info1 div select option{
-  background-color: #ffffff;  
+.guest-info1 div select option {
+  background-color: #ffffff;
 }
 
-.guest-info1 div label{
+.guest-info1 div label {
   font-size: 0.9rem;
   font-weight: 600;
   color: #334155;
 }
 
 
-.placement{
+.placement {
   background-color: #07ffb127;
   border: 2px solid #07ffb063;
   border-radius: 10px;
   padding: 10px;
 }
 
-.placement .ruler{
+.placement .ruler {
   display: flex;
   justify-content: space-between;
   align-items: center;
@@ -600,24 +611,26 @@ body.dark-mode .dashboard-container .header-card .floor-btn.active {
   margin-top: 5px;
 }
 
-.placement .room-rate,.tax,.total-payable{
+.placement .room-rate,
+.tax,
+.total-payable {
   display: flex;
   justify-content: space-between;
   align-items: center;
 }
 
-.placement div span{
+.placement div span {
   font-size: 0.8rem;
   font-weight: 600;
   color: #334155;
 }
 
-.btn-walk-in{
+.btn-walk-in {
   width: 100%;
   margin-top: 10px;
 }
 
-.btn-walk-in .walk-btn{
+.btn-walk-in .walk-btn {
   width: 100%;
   background-color: #02b67de5;
   border: none;
@@ -628,27 +641,27 @@ body.dark-mode .dashboard-container .header-card .floor-btn.active {
   font-size: 0.9rem;
 }
 
-.placement .total-payable span{
+.placement .total-payable span {
   font-size: 1rem;
   color: #054939;
   font-weight: 600;
 }
 
-.smart-lock{
+.smart-lock {
   background-color: #0f172a;
   width: 100%;
   height: auto;
   border-radius: 10px;
-  padding: 10px;  
+  padding: 10px;
 }
 
-.smart-lock-title span{
+.smart-lock-title span {
   color: #dcd7d7;
   font-size: 0.9rem;
   font-weight: 600;
 }
 
-.smart-lock-info{
+.smart-lock-info {
   display: flex;
   justify-content: space-between;
   align-items: center;
@@ -660,17 +673,17 @@ body.dark-mode .dashboard-container .header-card .floor-btn.active {
   cursor: pointer;
 }
 
-.smart-lock-info .pin-code span{
+.smart-lock-info .pin-code span {
   font-size: 0.8rem;
 }
 
-.smart-lock-info .pin-code h5{
+.smart-lock-info .pin-code h5 {
   color: #d97706;
   /* font-size: 0.9rem; */
   font-weight: bold;
 }
 
-.smart-lock-info div button{
+.smart-lock-info div button {
   background-color: #d97706;
   border: none;
   border-radius: 10px;
@@ -680,7 +693,7 @@ body.dark-mode .dashboard-container .header-card .floor-btn.active {
   font-size: 0.9rem;
 }
 
-.smart-lock .smart-lock-ruler{
+.smart-lock .smart-lock-ruler {
   display: flex;
   justify-content: space-between;
   align-items: center;
@@ -691,20 +704,20 @@ body.dark-mode .dashboard-container .header-card .floor-btn.active {
   border: 1px solid #44444567;
 }
 
-.smart-lock .smart-lock-footer{
+.smart-lock .smart-lock-footer {
   display: flex;
   justify-content: space-between;
   align-items: center;
   margin-top: 10px;
 }
 
-.smart-lock .smart-lock-footer span{
+.smart-lock .smart-lock-footer span {
   color: #696967;
   font-size: 0.9rem;
   font-weight: 400;
 }
 
-.smart-lock .smart-lock-footer button{
+.smart-lock .smart-lock-footer button {
   background-color: #f70505;
   border: none;
   border-radius: 10px;

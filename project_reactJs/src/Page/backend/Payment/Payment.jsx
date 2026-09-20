@@ -242,7 +242,7 @@ const Payment = () => {
             // 3. Immediately redirect / close modal page
             setTimeout(() => {
               navigate("/branches");
-            }, 800);
+            }, 1000);
           }
         }
       } catch (error) {

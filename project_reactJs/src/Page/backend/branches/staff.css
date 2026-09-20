@@ -1,6 +1,7 @@
 body.dark-mode .dashboard-container .staff-Cleaning {
   color: #3a3838;
 }
+
 .staff-Cleaning {
   background-color: rgba(133, 232, 192, 0.441);
   border-radius: 10px;
@@ -45,6 +46,7 @@ body.dark-mode .dashboard-container .staff-Cleaning {
   background-color: #f8f8f8;
   cursor: pointer;
 }
+
 /* =========================================
    Occupied Guest Card
 ========================================= */
