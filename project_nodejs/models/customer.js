@@ -27,6 +27,7 @@ module.exports = (sequelize, DataTypes) => {
     nationality: DataTypes.STRING,
     passport_no: DataTypes.STRING,
     image: DataTypes.STRING,
+    password: DataTypes.STRING,
     address: DataTypes.TEXT
   }, {
     sequelize,

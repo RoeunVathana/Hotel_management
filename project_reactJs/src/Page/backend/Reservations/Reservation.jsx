@@ -2,10 +2,12 @@ import { useEffect, useState } from "react";
 
 import {
   CalendarDays,
+  Check,
   Filter,
   Plus,
   ChevronDown,
   Receipt,
+  UserRound,
   X,
 } from "lucide-react";
 
@@ -25,6 +27,10 @@ const Reservation = () => {
   const [loading, setLoading] = useState(true);
   const [loadingId, setLoadingId] = useState(null);
   const [loadingAction, setLoadingAction] = useState(null);
+  const [employees, setEmployees] = useState([]);
+  const [employeesLoading, setEmployeesLoading] = useState(false);
+  const [selectedEmployeeId, setSelectedEmployeeId] = useState("");
+  const [pendingEmployeeAction, setPendingEmployeeAction] = useState(null);
 
   const [isBookingPopupOpen, setIsBookingPopupOpen] = useState(false);
   const [isWalkinPopupOpen, setIsWalkinPopupOpen] = useState(false);
@@ -189,11 +195,58 @@ const Reservation = () => {
     };
   }, []);
 
+  const refreshReservations = async () => {
+    try {
+      const response = await Request("/api/reservation", "get");
+      setDataReservation(Array.isArray(response.data) ? response.data : []);
+    } catch (error) {
+      alertError({
+        title: "Reservation created",
+        text: error?.response?.data?.message || "The reservation was created, but the list could not be refreshed.",
+      });
+    }
+  };
+
+  const requestEmployeeSelection = async (action, item) => {
+    setPendingEmployeeAction({ action, item });
+    setSelectedEmployeeId("");
+
+    if (employees.length || employeesLoading) return;
+
+    setEmployeesLoading(true);
+    try {
+      const response = await Request("/api/employee", "get");
+      setEmployees(Array.isArray(response.data) ? response.data : []);
+    } catch (error) {
+      setPendingEmployeeAction(null);
+      alertError({
+        title: "Employees unavailable",
+        text: error?.response?.data?.message || "Could not load employees.",
+      });
+    } finally {
+      setEmployeesLoading(false);
+    }
+  };
+
+  const confirmEmployeeAction = () => {
+    if (!selectedEmployeeId || !pendingEmployeeAction) return;
+
+    const { action, item } = pendingEmployeeAction;
+    const employeeId = Number(selectedEmployeeId);
+    setPendingEmployeeAction(null);
+
+    if (action === "checkin") {
+      void handleCheckIn(item, employeeId);
+    } else {
+      void handleCheckOut(item, employeeId);
+    }
+  };
+
   // =========================================================
   // Check In
   // =========================================================
-  const handleCheckIn = async (item) => {
-    if (!item?.id || loadingId !== null) {
+  const handleCheckIn = async (item, employeeId) => {
+    if (!item?.id || !employeeId || loadingId !== null) {
       return;
     }
 
@@ -227,7 +280,7 @@ const Reservation = () => {
         reservation_id: item.id,
         checkin_time: new Date().toISOString(),
         deposit: 0,
-        employee_id: 1,
+        employee_id: employeeId,
       });
 
       // Update local state
@@ -265,8 +318,8 @@ const Reservation = () => {
   // =========================================================
   // Check Out
   // =========================================================
-  const handleCheckOut = async (item) => {
-    if (!item?.id || loadingId !== null) {
+  const handleCheckOut = async (item, employeeId) => {
+    if (!item?.id || !employeeId || loadingId !== null) {
       return;
     }
 
@@ -292,7 +345,7 @@ const Reservation = () => {
         reservation_id: item.id,
         checkout_time: new Date().toISOString(),
         total_amount: totalAmount,
-        employee_id: 1, // Assuming employee_id is 1 for now
+        employee_id: employeeId,
         damage_fee: 0,
         discount: 0,
       });
@@ -593,7 +646,7 @@ const Reservation = () => {
                               <button
                                 type="button"
                                 className="action-btn check-in"
-                                onClick={() => handleCheckIn(item)}
+                                onClick={() => requestEmployeeSelection("checkin", item)}
                                 disabled={loadingId !== null}
                               >
                                 {isLoading && loadingAction === "checkin"
@@ -607,7 +660,7 @@ const Reservation = () => {
                             <button
                               type="button"
                               className="action-btn check-out"
-                              onClick={() => handleCheckOut(item)}
+                                onClick={() => requestEmployeeSelection("checkout", item)}
                               disabled={loadingId !== null}
                             >
                               {isLoading && loadingAction === "checkout"
@@ -681,10 +734,81 @@ const Reservation = () => {
       {
         isWalkinPopupOpen && (
           <div className="popup-walkin-container">
-            <PopupWalkRg onClose={() => setIsWalkinPopupOpen(false)} />
+            <PopupWalkRg
+              onClose={() => setIsWalkinPopupOpen(false)}
+              onCreated={refreshReservations}
+            />
           </div>
         )
       }
+      {pendingEmployeeAction && (
+        <div
+          className="reservation-employee-overlay"
+          onClick={() => setPendingEmployeeAction(null)}
+          role="presentation"
+        >
+          <section
+            className="reservation-employee-modal"
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="employee-picker-title"
+            onClick={(event) => event.stopPropagation()}
+          >
+            <header className="reservation-employee-header">
+              <div className="reservation-employee-icon"><UserRound size={19} /></div>
+              <div>
+                <h2 id="employee-picker-title">
+                  {pendingEmployeeAction.action === "checkin" ? "Check in guest" : "Check out guest"}
+                </h2>
+                <p>{pendingEmployeeAction.item.guest_name || "Guest"}</p>
+              </div>
+              <button
+                type="button"
+                className="reservation-employee-close"
+                onClick={() => setPendingEmployeeAction(null)}
+                aria-label="Close employee selection"
+              >
+                <X size={19} />
+              </button>
+            </header>
+            <div className="reservation-employee-body">
+              <label htmlFor="reservation-employee-select">Handled by</label>
+              <select
+                id="reservation-employee-select"
+                value={selectedEmployeeId}
+                onChange={(event) => setSelectedEmployeeId(event.target.value)}
+                disabled={employeesLoading || employees.length === 0}
+              >
+                <option value="">
+                  {employeesLoading ? "Loading employees..." : "Select an employee"}
+                </option>
+                {employees.map((employee) => (
+                  <option key={employee.id} value={employee.id}>
+                    {employee.full_name}
+                  </option>
+                ))}
+              </select>
+              {!employeesLoading && employees.length === 0 && (
+                <p className="reservation-employee-empty">No employees are available.</p>
+              )}
+              <div className="reservation-employee-actions">
+                <button type="button" onClick={() => setPendingEmployeeAction(null)}>
+                  Cancel
+                </button>
+                <button
+                  type="button"
+                  className="reservation-employee-submit"
+                  onClick={confirmEmployeeAction}
+                  disabled={!selectedEmployeeId || employeesLoading || loadingId !== null}
+                >
+                  <Check size={16} />
+                  Confirm
+                </button>
+              </div>
+            </div>
+          </section>
+        </div>
+      )}
     </div>
   );
 };

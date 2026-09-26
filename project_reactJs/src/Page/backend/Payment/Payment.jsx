@@ -8,6 +8,29 @@ import { QRCodeSVG } from "qrcode.react";
 const KHR_EXCHANGE_RATE = 4100;
 const INITIAL_EXPIRATION_SECONDS = 5 * 60;
 
+const createPaidReservation = async ({ reservationDraft, room, amount, paymentMethod }) => {
+  const response = await Request("/api/reservation", "POST", reservationDraft);
+  const reservation = response.data?.reservation || response.data;
+
+  if (!reservation?.id) {
+    throw new Error("Reservation could not be created after payment.");
+  }
+
+  await Request(`/api/room/status/${room.id}`, "PUT", {
+    status: "Occupied",
+  });
+
+  await Request("/api/payment", "POST", {
+    reservation_id: reservation.id,
+    amount,
+    payment_method: paymentMethod,
+    payment_date: new Date().toISOString(),
+    status: "COMPLETED",
+  });
+
+  return reservation;
+};
+
 const Payment = () => {
   const [activeTab, setActiveTab] = useState("khqr");
   const [changeOption, setChangeOption] = useState("exact");
@@ -34,15 +57,14 @@ const Payment = () => {
     instructions: "",
   });
 
-  const paymentSavedRef = useRef(false);
-  const paymentRecordRef = useRef(null);
   const expiresInRef = useRef(0);
   const paymentFinalizingRef = useRef(false);
+  const paymentConfirmedRef = useRef(false);
 
   const location = useLocation();
   const navigate = useNavigate();
 
-  const reservation = location.state?.reservation;
+  const reservationDraft = location.state?.reservationDraft;
   const room = location.state?.room;
   const amount = Number(location.state?.amount || 0);
   const amountKHR = amount * KHR_EXCHANGE_RATE;
@@ -87,14 +109,14 @@ const Payment = () => {
     let isMounted = true;
 
     const loadPayment = async () => {
-      if (!reservation?.id || !amount) {
+      if (!reservationDraft || !room?.id || !amount) {
         if (isMounted) {
           setIsGeneratingQr(false);
           setPaymentStatus("error");
         }
         alertError({
           title: "Payment Error",
-          text: "Reservation payment details are missing.",
+          text: "Booking payment details are missing.",
         });
         return;
       }
@@ -103,11 +125,10 @@ const Payment = () => {
 
       try {
         const res = await Request("/api/khqr/generate", "POST", {
-          reservation_id: reservation.id,
           amount,
           payment_method: "khqr",
           currency: "KHR",
-          billNumber: `RES-${reservation.id}`,
+          billNumber: `BOOK-${room.id}-${Date.now()}`,
         });
 
         if (res.success && res.data?.qr && isMounted) {
@@ -117,18 +138,6 @@ const Payment = () => {
 
           if (!verifyResponse.success || !verifyResponse.data?.isValid) {
             throw new Error("Generated KHQR is invalid");
-          }
-
-          if (!paymentSavedRef.current) {
-            const paymentResponse = await Request("/api/payment", "POST", {
-              reservation_id: reservation.id,
-              amount,
-              payment_method: "KHQR",
-              payment_date: new Date().toISOString(),
-              status: "pending",
-            });
-            paymentRecordRef.current = paymentResponse.data;
-            paymentSavedRef.current = true;
           }
 
           setDataPayment(res.data);
@@ -156,7 +165,7 @@ const Payment = () => {
     return () => {
       isMounted = false;
     };
-  }, [amount, reservation?.id]);
+  }, [amount, reservationDraft, room?.id]);
 
   // --- 2. EXPIRATION TIMER ---
   useEffect(() => {
@@ -180,7 +189,6 @@ const Payment = () => {
     if (
       !qrVerified ||
       !dataPayment.md5 ||
-      !paymentRecordRef.current?.id ||
       activeTab !== "khqr"
     ) {
       return undefined;
@@ -194,6 +202,7 @@ const Payment = () => {
         !isActive ||
         isChecking ||
         paymentFinalizingRef.current ||
+        paymentConfirmedRef.current ||
         paymentStatus === "completed" ||
         expiresInRef.current === 0
       ) {
@@ -208,26 +217,14 @@ const Payment = () => {
         });
 
         if (response.success && response.isCompleted && isActive) {
-          const paymentRecord = paymentRecordRef.current;
+          paymentConfirmedRef.current = true;
           paymentFinalizingRef.current = true;
 
-          // Finalize booking only after Bakong confirms the payment.
-          await Request(`/api/reservation/status/${reservation.id}`, "PUT", {
-            status: "Checked In",
-          });
-
-          if (room?.id) {
-            await Request(`/api/room/status/${room.id}`, "PUT", {
-              status: "Occupied",
-            });
-          }
-
-          await Request(`/api/payment/${paymentRecord.id}`, "PUT", {
-            reservation_id: paymentRecord.reservation_id,
-            amount: paymentRecord.amount,
-            payment_method: paymentRecord.payment_method,
-            payment_date: paymentRecord.payment_date,
-            status: "COMPLETED",
+          await createPaidReservation({
+            reservationDraft,
+            room,
+            amount,
+            paymentMethod: "KHQR",
           });
 
           if (isActive) {
@@ -258,7 +255,7 @@ const Payment = () => {
           setPaymentStatus("error");
           setPaymentError(message);
         }
-        paymentFinalizingRef.current = false;
+        paymentFinalizingRef.current = paymentConfirmedRef.current;
       } finally {
         isChecking = false;
       }
@@ -280,8 +277,9 @@ const Payment = () => {
     navigate,
     paymentStatus,
     qrVerified,
-    reservation?.id,
-    room?.id,
+    reservationDraft,
+    amount,
+    room,
   ]);
 
   const handleCardPayment = async (e) => {
@@ -293,12 +291,18 @@ const Payment = () => {
 
     try {
       const paymentResponse = await Request("/api/payment/card", "POST", {
-        reservation_id: reservation?.id,
+        reservation_data: reservationDraft,
         amount,
         card_details: cardDetails,
       });
 
       if (paymentResponse.success) {
+        await createPaidReservation({
+          reservationDraft,
+          room,
+          amount,
+          paymentMethod: "CARD",
+        });
         alertSuccess({ title: "Payment Successful", text: "Paid via Card successfully." });
         navigate("/branches");
       }
@@ -311,13 +315,19 @@ const Payment = () => {
     e.preventDefault();
     try {
       const paymentResponse = await Request("/api/payment/cash", "POST", {
-        reservation_id: reservation?.id,
+        reservation_data: reservationDraft,
         amount,
         change_option: changeOption,
         details: cashDetails,
       });
 
       if (paymentResponse.success) {
+        await createPaidReservation({
+          reservationDraft,
+          room,
+          amount,
+          paymentMethod: "CASH",
+        });
         alertSuccess({ title: "Order Confirmed", text: "Cash on delivery details saved." });
         navigate("/branches");
       }
@@ -337,7 +347,7 @@ const Payment = () => {
           <div className="header1-left">
             <span className="shield-icon">🔒</span>
             <span className="session-text">
-              Secure Session #{reservation?.id ? `RES-${reservation.id}` : "GENERIC"}
+              Secure Session #{room?.id ? `ROOM-${room.id}` : "PENDING"}
             </span>
             <span className="status-badge">● Bakong Core v2.4 Active</span>
           </div>
@@ -378,7 +388,7 @@ const Payment = () => {
               <p className="breakdown-title">ORDER BREAKDOWN</p>
               <div className="item-row main-item">
                 <span>
-                  ✓ Room Reservation #{reservation?.id || "N/A"}
+                  ✓ Room Booking
                   <br />
                   <small>{room?.name || "Standard Room"}</small>
                 </span>
@@ -393,7 +403,7 @@ const Payment = () => {
               </div>
               <div className="meta-row">
                 <span>Payment Reference</span>
-                <span className="val">QNT-{reservation?.id || "PENDING"}</span>
+                <span className="val">QNT-{room?.id || "PENDING"}</span>
               </div>
             </div>
 

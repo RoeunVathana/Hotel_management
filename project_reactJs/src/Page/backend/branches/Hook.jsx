@@ -8,7 +8,7 @@ const Hook = () => {
     const [dataStaff, setStaff] = useState([]);
     const [reservations, setReservations] = useState([]);
     const [pricePerNight, setPricePerNight] = useState(0);
-    const [loadingReservation, setLoadingReservation] = useState(true);
+    const [loadingReservation] = useState(true);
     const [CheckOutloading, setCheckOutloading] = useState(false);
     const [employee, setEmployee] = useState([]);
     const [state, setState] = useState({
@@ -64,8 +64,8 @@ const Hook = () => {
         reservation_quick();
     }, []);
 
-    // make reservation create with quick
-    const make_reservation_quick = async (room) => {
+    // Prepare the booking details without persisting them before payment.
+    const prepare_reservation_quick = (room) => {
         const today = new Date().toISOString().slice(0, 10);
         const checkInDate = state.check_in_date || today;
         const checkOutDate = state.check_out_date;
@@ -85,7 +85,7 @@ const Hook = () => {
             check_in_date: checkInDate,
             check_out_date: checkOutDate,
             total_guest: Number(state.total_guest) || 1,
-            status: state.status || "Reserved",
+            status: state.status || "Checked In",
             reservation_details: [
                 {
                     room_id: room?.id,
@@ -117,59 +117,10 @@ const Hook = () => {
             return false;
         }
 
-        try {
-            const res = await Request('/api/reservation', "post", data);
-            if (res) {
-                const reservation = {
-                    ...(res.data?.reservation || res.data),
-                    reservation_details: res.data?.reservationDetails || [],
-                };
-
-                setReservations((previous) => [
-                    ...previous,
-                    reservation,
-                ]);
-                alertSuccess({
-                    title: "Success",
-                    text: res.message || "Reservation created successfully.",
-                });
-
-                await Request(`/api/room/status/${room?.id}`, "put", {
-                    status: "Reserved",
-                });
-
-                setLoadingReservation(false);
-
-
-                setState({
-                    customer_id: "",
-                    reservation_date: "",
-                    check_in_date: "",
-                    check_out_date: "",
-                    total_guest: "",
-                    status: "",
-                    reservation_details: [],
-                    email: "",
-                    guest_name: "",
-                    phone: "",
-                    employee_id: "",
-                });
-                return {
-                    reservation,
-                    amount: roomPrice * nights,
-                };
-            }
-
-            return false;
-
-        } catch (error) {
-            alertError({
-                title: "Error",
-                text: error?.response?.data?.message || error?.message || "Failed to create reservation.",
-            });
-            return false;
-        }
-
+        return {
+            reservationDraft: data,
+            amount: roomPrice * nights,
+        };
     }
 
 
@@ -327,14 +278,14 @@ const Hook = () => {
     }, []);
 
     const makePaymentMethod = async (data) => {
-        const reservationCreated = await make_reservation_quick(data);
+        const reservationDraft = prepare_reservation_quick(data);
 
-        if (reservationCreated) {
+        if (reservationDraft) {
             navigate("/payment", {
                 state: {
                     room: data,
-                    reservation: reservationCreated.reservation,
-                    amount: reservationCreated.amount,
+                    reservationDraft: reservationDraft.reservationDraft,
+                    amount: reservationDraft.amount,
                 },
             });
         }

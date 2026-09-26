@@ -633,6 +633,31 @@
     transform: translateY(-1px);
 }
 
+.popup-walkin-confirm-button:disabled {
+    cursor: not-allowed;
+    opacity: 0.65;
+    transform: none;
+}
+
+.popup-walkin-spinner {
+    display: inline-block;
+    vertical-align: middle;
+    margin-right: 8px;
+    animation: popupWalkinSpin 0.8s linear infinite;
+}
+
+@keyframes popupWalkinSpin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+.popup-walkin-empty {
+    margin: 8px 0 0;
+    color: #a33b36;
+    font-size: 12px;
+}
+
 
 .popup-walkin-confirm-button span {
     margin-right: 5px;

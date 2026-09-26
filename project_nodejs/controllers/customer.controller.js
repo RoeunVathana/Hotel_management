@@ -15,11 +15,7 @@ const getAllCustomers = async (req, res) => {
   try {
     const { search, email, phone, full_name } = req.query;
 
-    const where = {
-      deletedAt: {
-        [Op.is]: null,
-      },
-    };
+    const where = {};
 
     // Search across full_name, email, and phone
     if (search) {
@@ -65,6 +61,7 @@ const getAllCustomers = async (req, res) => {
 
     const customers = await Customer.findAll({
       where,
+      attributes: { exclude: ["password"] },
       order: [["id", "DESC"]],
     });
 
@@ -143,10 +140,13 @@ const registerCustomer = async (req, res) => {
       password: hashedPassword,
       image,
     });
+    const customerData = customer.toJSON();
+    delete customerData.password;
+
     return res.status(201).json({
       success: true,
       message: "Customer registered successfully",
-      data: customer,
+      data: customerData,
     });
   } catch (error) {
     logError("registerCustomer", error, res);
