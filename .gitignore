@@ -1,0 +1,10 @@
+node_modules/
+dist/
+.env
+.env.*
+!.env.example
+coverage/
+uploads/
+project_nodejs/public/image/*
+!project_nodejs/public/image/.gitkeep
+project_nodejs/logs/*.txt

@@ -1,0 +1,9 @@
+[20/09/2026 14:41:24] [createCheckOut] insert or update on table "CheckOuts" violates foreign key constraint "CheckOuts_employee_id_fkey"
+Error
+    at Query.run (D:\React js\ProjectHotel\project_nodejs\node_modules\sequelize\lib\dialects\postgres\query.js:50:25)
+    at D:\React js\ProjectHotel\project_nodejs\node_modules\sequelize\lib\sequelize.js:315:28
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async PostgresQueryInterface.insert (D:\React js\ProjectHotel\project_nodejs\node_modules\sequelize\lib\dialects\abstract\query-interface.js:308:21)
+    at async CheckOut.save (D:\React js\ProjectHotel\project_nodejs\node_modules\sequelize\lib\model.js:2490:35)
+    at async CheckOut.create (D:\React js\ProjectHotel\project_nodejs\node_modules\sequelize\lib\model.js:1362:12)
+    at async createCheckOut (D:\React js\ProjectHotel\project_nodejs\controllers\CheckOut.controller.js:65:22)

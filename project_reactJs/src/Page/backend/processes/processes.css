@@ -1,0 +1,69 @@
+.process-page { color: #1f2a37; }
+
+.process-hero,
+.process-section-heading,
+.process-action-card,
+.process-flow { display: flex; align-items: center; }
+
+.process-hero { gap: 18px; margin: 20px 0; padding: 20px; background: linear-gradient(135deg, #172036, #243957); color: #fff; border-radius: 14px; }
+.process-hero-icon { display: grid; place-items: center; width: 54px; height: 54px; border-radius: 13px; background: rgba(255,255,255,.14); color: #f8d998; }
+.process-hero h1 { margin: 4px 0 6px; font-size: 26px; }
+.process-hero p { margin: 0; color: #d7e1eb; line-height: 1.5; }
+.process-eyebrow { color: #f8d998; font-size: 11px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; }
+
+.process-metrics { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin-bottom: 18px; }
+.process-metric { display: flex; flex-direction: column; gap: 8px; padding: 15px 17px; border-radius: 10px; background: #fff; border-left: 4px solid #718096; box-shadow: 0 2px 8px rgba(30,55,75,.07); }
+.process-metric span { color: #718096; font-size: 12px; }
+.process-metric strong { font-size: 24px; }
+.process-metric.green { border-color: #22a447; }.process-metric.gold { border-color: #c59d5f; }.process-metric.blue { border-color: #087be5; }.process-metric.teal { border-color: #16a6b8; }
+
+.process-section { margin-bottom: 18px; padding: 18px; background: #fff; border-radius: 12px; box-shadow: 0 2px 8px rgba(30,55,75,.07); }
+.process-guidance-grid { display: grid; grid-template-columns: 1.2fr 1fr .9fr; gap: 18px; }
+.process-guidance-grid > div { min-width: 0; }
+.process-guidance-purpose { padding-right: 18px; border-right: 1px solid #edf2f5; }
+.process-card-kicker { display: block; margin-bottom: 9px; color: #087e93; font-size: 10px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; }
+.process-guidance-purpose h2 { margin: 0; color: #263b48; font-size: 18px; line-height: 1.35; }
+.process-owner { display: flex; align-items: center; gap: 6px; margin-top: 16px !important; color: #718096; font-size: 12px !important; }
+.process-owner svg { color: #087e93; }.process-owner strong { color: #405763; }
+.process-checklist { padding-right: 18px; border-right: 1px solid #edf2f5; }
+.process-checklist ul { display: grid; gap: 9px; margin: 0; padding: 0; list-style: none; }
+.process-checklist li { display: flex; align-items: flex-start; gap: 7px; color: #52656e; font-size: 12px; line-height: 1.35; }
+.process-checklist li svg { flex: 0 0 auto; color: #22a447; }
+.process-handoff { display: flex; flex-direction: column; align-items: flex-start; }
+.process-handoff p { min-height: 48px; margin: 0 0 13px; color: #52656e; font-size: 13px; line-height: 1.45; }
+.process-handoff button { display: inline-flex; align-items: center; gap: 7px; padding: 8px 11px; border: 1px solid #b9e5e9; border-radius: 7px; background: #effbfc; color: #087e93; font-size: 12px; font-weight: 800; cursor: pointer; }
+.process-handoff button:hover { background: #dff5f7; }
+.process-section-heading { justify-content: space-between; gap: 15px; margin-bottom: 16px; }
+.process-section h2 { margin: 0; font-size: 17px; }.process-section p { margin: 5px 0 0; color: #718096; font-size: 13px; }
+.process-section-heading button { border: 1px solid #dbe4ea; border-radius: 7px; background: #fff; padding: 8px 12px; cursor: pointer; }
+.process-action-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+.process-action-card { width: 100%; gap: 11px; padding: 13px; border: 1px solid #e7edf1; border-radius: 10px; background: #fbfdfe; text-align: left; cursor: pointer; }
+.process-action-card:hover { border-color: #16a6b8; background: #f1fbfc; }
+.process-action-icon { display: grid; place-items: center; width: 36px; height: 36px; flex: 0 0 auto; border-radius: 9px; background: #e6f5f6; color: #087e93; }.process-action-icon svg { width: 19px; }
+.process-action-card strong,.process-action-card small { display: block; }.process-action-card strong { color: #263b48; font-size: 13px; }.process-action-card small { margin-top: 4px; color: #718096; font-size: 11px; }.process-arrow { margin-left: auto; color: #9aa7b2; font-size: 18px; }
+
+.process-flow-section h2 { margin-bottom: 14px; }.process-flow { flex-wrap: wrap; gap: 8px; }.process-flow span { padding: 8px 11px; border-radius: 999px; background: #eef4f8; color: #4c6573; font-size: 12px; font-weight: 700; }.process-flow b { color: #c59d5f; }.process-flow-section > p { margin-top: 14px; }
+
+@media (max-width: 1000px) { .process-action-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 900px) { .process-guidance-grid { grid-template-columns: 1fr 1fr; }.process-guidance-purpose { grid-column: 1 / -1; padding-right: 0; padding-bottom: 16px; border-right: 0; border-bottom: 1px solid #edf2f5; }.process-checklist { border-right: 0; } }
+@media (max-width: 700px) { .process-metrics { grid-template-columns: repeat(2, minmax(0, 1fr)); }.process-action-grid { grid-template-columns: 1fr; }.process-section-heading { align-items: flex-start; flex-direction: column; }.process-hero { align-items: flex-start; flex-direction: column; }.process-guidance-grid { grid-template-columns: 1fr; }.process-guidance-purpose { grid-column: auto; }.process-checklist { padding-right: 0; padding-bottom: 16px; border-right: 0; border-bottom: 1px solid #edf2f5; } }
+
+body.dark-mode .process-page { color: #eef5e9; }
+body.dark-mode .process-metric,
+body.dark-mode .process-section { border: 1px solid rgba(255,255,255,.08); background: #1b291d; box-shadow: 0 10px 24px rgba(0,0,0,.18); }
+body.dark-mode .process-metric span,
+body.dark-mode .process-section p,
+body.dark-mode .process-owner,
+body.dark-mode .process-checklist li,
+body.dark-mode .process-handoff p { color: #a7b6a7; }
+body.dark-mode .process-section h2,
+body.dark-mode .process-guidance-purpose h2,
+body.dark-mode .process-action-card strong { color: #eef5e9; }
+body.dark-mode .process-guidance-purpose,
+body.dark-mode .process-checklist { border-color: rgba(255,255,255,.08); }
+body.dark-mode .process-handoff button,
+body.dark-mode .process-section-heading button { border-color: rgba(255,255,255,.12); background: #223525; color: #d2e889; }
+body.dark-mode .process-action-card { border-color: rgba(255,255,255,.08); background: #223525; }
+body.dark-mode .process-action-card:hover { border-color: rgba(185,214,54,.45); background: #2a402c; }
+body.dark-mode .process-action-card small { color: #a7b6a7; }
+body.dark-mode .process-flow span { background: rgba(185,214,54,.12); color: #d2e889; }

@@ -1,0 +1,82 @@
+.hero {
+    margin-top: 70px;
+    min-height: calc(100vh - 70px);
+    width: 100%;
+    position: relative;
+
+    background-image: url("../../../.././public//imageCover//cover.webp"); /* Change to your image */
+    background-size: cover;
+    background-position: center 58%;
+    background-repeat: no-repeat;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+}
+
+.overlay {
+    position: absolute; 
+    inset: 0;
+    background:
+        linear-gradient(180deg, rgba(10, 27, 36, .35), rgba(10, 27, 36, .66)),
+        linear-gradient(90deg, rgba(10, 27, 36, .3), transparent 65%);
+}
+
+.hero-content {
+    position: relative;
+    z-index: 2;
+    color: white;
+    text-align: center;
+    width: min(90%, 920px);
+}
+
+.hero-content h1 {
+    font-family: "DM Sans", "Segoe UI", sans-serif;
+    font-size: clamp(3rem, 8vw, 6.3rem);
+    font-weight: 900;
+    letter-spacing: clamp(3px, 1.1vw, 12px);
+    margin-bottom: 20px;
+    text-transform: uppercase;
+}
+
+.hero-content p {
+    max-width: 680px;
+    margin-inline: auto;
+    font-size: clamp(1rem, 2vw, 1.2rem);
+    font-weight: 500;
+    margin-bottom: 15px;
+}
+
+.hero-content h5 {
+    font-size: clamp(1rem, 2.2vw, 1.3rem);
+    font-weight: 600;
+    margin-bottom: 35px;
+}
+
+.book-btn {
+    background: #f8d998;
+    color: #222;
+    border: none;
+    padding: 14px 36px;
+    border-radius: 40px;
+    font-size: 18px;
+    font-weight: 600;
+    cursor: pointer;
+    text-decoration: none;
+    box-shadow: 0 12px 22px rgba(0,0,0,.18);
+    transition: transform 0.25s ease, background 0.25s ease, box-shadow 0.25s ease;
+}
+
+.book-btn:hover {
+    background: #f4c96b;
+    transform: translateY(-3px);
+    box-shadow: 0 17px 28px rgba(0,0,0,.25);
+}
+
+@media (max-width: 576px) {
+    .hero { min-height: 620px; }
+    .hero-content h1 { line-height: 1.04; }
+    .hero-content p { line-height: 1.6; }
+    .hero-content h5 { line-height: 1.5; margin-bottom: 26px; }
+}

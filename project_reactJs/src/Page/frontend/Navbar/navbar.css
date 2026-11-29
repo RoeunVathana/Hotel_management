@@ -1,0 +1,133 @@
+.logo {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    color: #1d3441;
+    font-size: 1rem;
+    font-weight: 700;
+    letter-spacing: .04em;
+    text-decoration: none;
+}
+
+.logo > span:last-child {
+    display: grid;
+    gap: 1px;
+    line-height: 1;
+}
+
+.logo strong { font-size: 1.02rem; }
+.logo small { color: #a37935; font-size: .58rem; font-weight: 800; letter-spacing: .22em; }
+
+.public-brand-mark {
+    display: grid;
+    width: 34px;
+    height: 34px;
+    place-items: center;
+    border-radius: 11px;
+    background: linear-gradient(135deg, #0e9aa8, #6c83dc);
+    color: #fff;
+    box-shadow: 0 7px 16px rgba(14,154,168,.2);
+}
+
+.navbar-nav {
+    gap: 4px;
+}
+
+.nav-link {
+    padding: 10px 13px !important;
+    border-radius: 999px;
+    color: #52636b !important;
+    font-size: 13px;
+    font-weight: 700;
+    transition: .3s;
+}
+
+.nav-link:hover,
+.nav-link.active {
+    background: #f3f8f6;
+    color: #087e93 !important;
+}
+
+.book-btn {
+    background: linear-gradient(135deg, #c59d5f, #ad8142);
+    color: white;
+    padding: 10px 20px;
+    border-radius: 30px;
+    border: 0;
+    font-weight: 600;
+    box-shadow: 0 8px 18px rgba(173,129,66,.2);
+    transition: transform .2s ease, box-shadow .2s ease, background .2s ease;
+}
+
+.book-btn:hover {
+    background: linear-gradient(135deg, #b78b48, #9c7034);
+    color: white;
+    transform: translateY(-2px);
+    box-shadow: 0 12px 23px rgba(173,129,66,.28);
+}
+
+.fixed-container{
+    position: sticky;
+    top:0;
+    left:0;
+    width:100%;
+    z-index:999;
+}
+
+.navbar.fixed-top {
+    background: rgba(255, 255, 255, .9) !important;
+    border-bottom: 1px solid rgba(217, 226, 223, .85);
+    box-shadow: 0 8px 24px rgba(29, 52, 65, .06) !important;
+    backdrop-filter: blur(16px);
+}
+
+.navbar .container {
+    max-width: 1240px;
+    min-height: 70px;
+}
+
+.navbar-toggler {
+    border-color: #dce7e4;
+    border-radius: 11px;
+}
+
+.navbar-language { margin-right: 8px; }
+.navbar-language .language-switcher { border-color: #dfe9e5; box-shadow: none; }
+
+/* Tablet */
+@media (max-width:1200px){
+
+    .navbar-collapse{
+        margin-top:20px;
+    }
+
+    .navbar-nav{
+        gap:0;
+    }
+
+    .nav-item{
+        border-bottom:1px solid #eee;
+        padding:10px 0;
+        text-align:center;
+    }
+
+    .book-btn{
+        width:100%;
+        margin-top:20px;
+    }
+}
+
+/* Mobile */
+@media (max-width:576px){
+
+    .logo strong { font-size: .9rem; }
+    .logo small { font-size: .5rem; }
+
+    .navbar .container { min-height: 62px; }
+
+    .book-btn{
+        padding:12px;
+    }
+}
+.navbar-language { display: flex; align-items: center; margin-left: auto; margin-right: 10px; }
+.navbar-language .language-switcher { color: #263b48; background: #fff; }

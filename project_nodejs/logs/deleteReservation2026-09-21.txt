@@ -1,0 +1,16 @@
+[21/09/2026 13:03:23] [deleteReservation] update or delete on table "Reservations" violates foreign key constraint "Payments_reservation_id_fkey" on table "Payments"
+Error
+    at Query.run (D:\React js\ProjectHotel\project_nodejs\node_modules\sequelize\lib\dialects\postgres\query.js:50:25)
+    at D:\React js\ProjectHotel\project_nodejs\node_modules\sequelize\lib\sequelize.js:315:28
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async PostgresQueryInterface.delete (D:\React js\ProjectHotel\project_nodejs\node_modules\sequelize\lib\dialects\abstract\query-interface.js:393:12)
+    at async Reservation.destroy (D:\React js\ProjectHotel\project_nodejs\node_modules\sequelize\lib\model.js:2627:16)
+    at async deleteReservation (D:\React js\ProjectHotel\project_nodejs\controllers\Reservation.controller.js:309:5)
+[21/09/2026 13:03:25] [deleteReservation] update or delete on table "Reservations" violates foreign key constraint "Payments_reservation_id_fkey" on table "Payments"
+Error
+    at Query.run (D:\React js\ProjectHotel\project_nodejs\node_modules\sequelize\lib\dialects\postgres\query.js:50:25)
+    at D:\React js\ProjectHotel\project_nodejs\node_modules\sequelize\lib\sequelize.js:315:28
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async PostgresQueryInterface.delete (D:\React js\ProjectHotel\project_nodejs\node_modules\sequelize\lib\dialects\abstract\query-interface.js:393:12)
+    at async Reservation.destroy (D:\React js\ProjectHotel\project_nodejs\node_modules\sequelize\lib\model.js:2627:16)
+    at async deleteReservation (D:\React js\ProjectHotel\project_nodejs\controllers\Reservation.controller.js:309:5)

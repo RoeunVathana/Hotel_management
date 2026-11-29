@@ -1,0 +1,26 @@
+.hotel-process-page { color: #1f2a37; }
+.hotel-process-hero,.hotel-process-section-heading,.hotel-stage-top,.pos-stage,.responsibility-grid > div { display: flex; align-items: center; }
+.hotel-process-hero { justify-content: space-between; gap: 24px; margin: 20px 0; padding: 26px; border-radius: 15px; background: linear-gradient(135deg,#172036,#2c4561); color: #fff; }
+.hotel-process-hero h1 { max-width: 720px; margin: 7px 0 10px; font-size: clamp(25px,4vw,40px); line-height: 1.08; }.hotel-process-hero p { max-width: 750px; margin: 0; color: #d8e2eb; line-height: 1.6; }.hotel-process-eyebrow { color: #f8d998; font-size: 11px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; }.hotel-process-hero-icon { display: grid; place-items: center; width: 100px; height: 100px; flex: 0 0 auto; border-radius: 24px; background: rgba(255,255,255,.12); color: #f8d998; }
+.hotel-process-section { margin-bottom: 18px; padding: 20px; border-radius: 13px; background: #fff; box-shadow: 0 2px 8px rgba(30,55,75,.07); }.hotel-process-section-heading { justify-content: space-between; gap: 16px; margin-bottom: 18px; }.hotel-process-section h2 { margin: 0; font-size: 19px; }.hotel-process-section-heading p { margin: 5px 0 0; color: #718096; font-size: 13px; }.hotel-process-link,.hotel-stage-card > a { display: inline-flex; align-items: center; gap: 6px; color: #087e93; font-size: 12px; font-weight: 800; text-decoration: none; white-space: nowrap; }
+.hotel-stage-grid { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: 12px; }.hotel-stage-card { min-height: 245px; padding: 15px; border: 1px solid #e7edf1; border-radius: 11px; background: #fbfdfe; }.hotel-stage-top { justify-content: space-between; }.hotel-stage-number { color: #c59d5f; font-size: 22px; font-weight: 900; }.hotel-stage-icon { display: grid; place-items: center; width: 34px; height: 34px; border-radius: 9px; background: #e8f5f6; color: #087e93; }.hotel-stage-icon svg { width: 18px; }.hotel-stage-card h3 { margin: 15px 0 4px; color: #263b48; }.hotel-stage-owner { color: #6b7d83; font-size: 11px; font-weight: 700; }.hotel-stage-states { margin: 12px 0; padding: 6px 8px; border-radius: 6px; background: #eef4f8; color: #4d6974; font-size: 10px; font-weight: 800; }.hotel-stage-card p { min-height: 52px; margin: 0 0 14px; color: #718096; font-size: 12px; line-height: 1.5; }
+.pos-stage-grid { display: grid; grid-template-columns: repeat(5,1fr); gap: 10px; }.pos-stage { position: relative; align-items: flex-start; flex-direction: column; min-height: 118px; padding: 14px; border-radius: 10px; background: #f4f8fa; }.pos-stage > span { display: grid; place-items: center; width: 27px; height: 27px; margin-bottom: 10px; border-radius: 50%; background: #16a6b8; color: #fff; font-size: 12px; font-weight: 900; }.pos-stage strong { color: #29434f; font-size: 13px; }.pos-stage p { margin: 7px 0 0; color: #718096; font-size: 11px; line-height: 1.45; }.pos-stage-arrow { position: absolute; top: 21px; right: -15px; z-index: 2; color: #c59d5f; }
+.hotel-responsibility-section h2 { margin: 0 0 14px; font-size: 19px; }.responsibility-grid { display: grid; grid-template-columns: repeat(4,1fr); gap: 10px; }.responsibility-grid > div { align-items: flex-start; flex-direction: column; gap: 7px; padding: 14px; border-radius: 9px; background: #f8fafb; color: #087e93; }.responsibility-grid strong { color: #29434f; font-size: 13px; }.responsibility-grid span { color: #718096; font-size: 11px; line-height: 1.4; }
+@media (max-width:1100px) { .hotel-stage-grid { grid-template-columns: repeat(2,1fr); }.pos-stage-grid { grid-template-columns: repeat(3,1fr); }.pos-stage-arrow { display: none; }.responsibility-grid { grid-template-columns: repeat(2,1fr); } }
+@media (max-width:650px) { .hotel-process-hero { align-items: flex-start; flex-direction: column; }.hotel-process-hero-icon { width: 65px; height: 65px; }.hotel-process-section-heading { align-items: flex-start; flex-direction: column; }.hotel-stage-grid,.pos-stage-grid,.responsibility-grid { grid-template-columns: 1fr; } }
+
+body.dark-mode .hotel-process-page { color: #eef5e9; }
+body.dark-mode .hotel-process-section { border: 1px solid rgba(255,255,255,.08); background: #1b291d; box-shadow: 0 10px 24px rgba(0,0,0,.18); }
+body.dark-mode .hotel-process-section-heading h2,
+body.dark-mode .hotel-stage-card h3,
+body.dark-mode .responsibility-grid strong { color: #eef5e9; }
+body.dark-mode .hotel-process-section-heading p,
+body.dark-mode .hotel-stage-owner,
+body.dark-mode .hotel-stage-card p,
+body.dark-mode .responsibility-grid span { color: #a7b6a7; }
+body.dark-mode .hotel-stage-card { border-color: rgba(255,255,255,.08); background: #223525; }
+body.dark-mode .hotel-stage-states { background: rgba(185,214,54,.12); color: #d2e889; }
+body.dark-mode .pos-stage { background: #223525; }
+body.dark-mode .pos-stage strong { color: #eef5e9; }
+body.dark-mode .pos-stage p { color: #a7b6a7; }
+body.dark-mode .responsibility-grid > div { background: #223525; }

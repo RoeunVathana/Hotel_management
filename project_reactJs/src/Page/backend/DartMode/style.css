@@ -1,0 +1,19 @@
+.dark-mode {
+    background-color: #111a13;
+    color: #f8fafc;
+}
+
+.light-mode {
+    background-color: #f8faf7;
+    color: #25322c;
+}
+
+.dark-mode .dashboard-container {
+    background-color: #111a13;
+    color: #f8fafc;
+}
+
+.light-mode .dashboard-container {
+    background-color: #f8faf7;
+    color: #25322c;
+}
