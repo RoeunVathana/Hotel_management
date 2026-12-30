@@ -702,3 +702,26 @@
         padding: 10px 6px;
     }
 }
+
+body.dark-mode .popup-booking-modal { border-color: rgba(255,255,255,.1); background: linear-gradient(180deg, #1b291d 0%, #17231a 100%); }
+body.dark-mode .popup-booking-body { background: linear-gradient(180deg, #1b291d 0%, #17231a 100%); }
+body.dark-mode .popup-booking-hotel-info h2,
+body.dark-mode .popup-booking-tax-info strong,
+body.dark-mode .popup-booking-billed-to h3,
+body.dark-mode .popup-booking-stay-row strong,
+body.dark-mode .popup-booking-balance-row span { color: #eef5e9; }
+body.dark-mode .popup-booking-hotel-info p,
+body.dark-mode .popup-booking-hotel-contact,
+body.dark-mode .popup-booking-tax-info span,
+body.dark-mode .popup-booking-billed-to p,
+body.dark-mode .popup-booking-stay-row span,
+body.dark-mode .popup-booking-total-row,
+body.dark-mode .popup-booking-invoice-footer { color: #a7b6a7; }
+body.dark-mode .popup-booking-guest-details { border-color: rgba(255,255,255,.08); background: #223525; }
+body.dark-mode .popup-booking-table-header,
+body.dark-mode .popup-booking-table-row,
+body.dark-mode .popup-booking-invoice-total { border-color: rgba(255,255,255,.08); background: #223525; }
+body.dark-mode .popup-booking-table-header { color: #c1d0c0; }
+body.dark-mode .popup-booking-table-row { color: #c1d0c0; }
+body.dark-mode .popup-booking-divider,
+body.dark-mode .popup-booking-invoice-footer { border-color: rgba(255,255,255,.08); }

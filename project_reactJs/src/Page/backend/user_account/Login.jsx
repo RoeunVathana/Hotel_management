@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Eye, EyeOff, Check } from "lucide-react";
+import { ArrowUpRight, Building2, Check, Eye, EyeOff, LockKeyhole, Mail, ShieldCheck } from "lucide-react";
 import { useNavigate } from "react-router";
 import "./style/Login.css";
 import Request from "../../util/Request";
@@ -8,6 +8,7 @@ import {
   alertSuccess,
 } from "../../../swertalert/AlertSuccess";
 import { setStoreUser } from "../../localStorage/userStore";
+import { BaseUrl } from "../../util/BaseUrl";
 
 const Login = () => {
   const navigate = useNavigate();
@@ -96,6 +97,10 @@ const Login = () => {
     } finally {
       setLoading(false);
     }
+  };
+
+  const handleGoogleLogin = () => {
+    window.location.assign(`${BaseUrl}/api/user/google`);
   };
 
   // 2. Send OTP
@@ -205,10 +210,10 @@ const Login = () => {
       return;
     }
 
-    if (newPassword.length < 6) {
+    if (newPassword.length < 8) {
       alertError({
         title: "Error",
-        text: "Password must be at least 6 characters long",
+        text: "Password must be at least 8 characters long",
       });
       return;
     }
@@ -300,7 +305,44 @@ const Login = () => {
     <div className="login-page">
       <div className="overlay"></div>
 
-      <div className="login-card">
+      <div className="login-shell">
+        <aside className="login-hero" aria-label="Babel hotel operations">
+          <div className="login-brand-lockup">
+            <span className="login-brand-mark"><Building2 size={22} /></span>
+            <span><strong>Babel</strong><small>Hotel operations</small></span>
+          </div>
+          <div className="login-hero-content">
+            <div className="login-hero-copy">
+              <span className="login-hero-kicker">Hotel operations platform</span>
+              <h2>Make every stay feel effortless.</h2>
+              <p>Coordinate reservations, rooms, guest services, and payments from one calm workspace.</p>
+            </div>
+            <div className="login-hero-product-card" aria-label="Babel workspace preview">
+              <div className="login-preview-topline">
+                <span><i />Live workspace</span>
+                <span>Today · Babel</span>
+              </div>
+              <strong>Everything connected.</strong>
+              <div className="login-preview-metrics">
+                <span><b>Rooms</b><strong>Ready</strong></span>
+                <span><b>Guests</b><strong>In focus</strong></span>
+                <span><b>Service</b><strong>Moving</strong></span>
+              </div>
+              <div className="login-preview-progress"><span /></div>
+            </div>
+          </div>
+          <div className="login-hero-footer">
+            <span className="login-live-indicator"><i />Secure workspace</span>
+            <span>Built for your front desk <ArrowUpRight size={15} /></span>
+          </div>
+        </aside>
+
+        <div className="login-card">
+          <div className="login-card-topline">
+            <span className="login-eyebrow">Babel operations</span>
+            <span className="login-secure-label"><ShieldCheck size={14} /> Secure sign in</span>
+          </div>
+
         {/* LOGO */}
         <div className="logo">
           <img src="/imageCover/logoIct.jpg" alt="Logo" />
@@ -317,6 +359,11 @@ const Login = () => {
                   : "Forgot Password"
               : "Welcome back!"}
           </h1>
+          <p className="login-intro">
+            {forget
+              ? "Recover access to your hotel workspace securely."
+              : "Sign in to keep today’s hotel operations moving."}
+          </p>
         </div>
 
         {/* FORM */}
@@ -324,15 +371,19 @@ const Login = () => {
           {/* EMAIL */}
           <div className="form-group">
             <label style={{ color: "white" }}>Email</label>
-            <input
-              type="email"
-              name="email"
-              placeholder="Enter your email"
-              required
-              value={data.email}
-              disabled={loading || loadingOtp || loadingVerifyOtp || resetPasswordLoading || otpSent}
-              onChange={handleChange}
-            />
+            <div className="login-input-shell">
+              <span className="login-field-icon-slot" aria-hidden="true"><Mail size={16} /></span>
+              <input
+                type="email"
+                name="email"
+                placeholder="Enter your email"
+                autoComplete="email"
+                required
+                value={data.email}
+                disabled={loading || loadingOtp || loadingVerifyOtp || resetPasswordLoading || otpSent}
+                onChange={handleChange}
+              />
+            </div>
           </div>
 
           {/* LOGIN PASSWORD (Only in Standard Login Mode) */}
@@ -340,10 +391,13 @@ const Login = () => {
             <div className="form-group">
               <label style={{ color: "white" }}>Password</label>
               <div className="password-box">
+                <span className="login-field-icon-slot" aria-hidden="true"><LockKeyhole size={16} /></span>
                 <input
                   type={showPassword ? "text" : "password"}
                   name="password"
                   placeholder="Enter your password"
+                  autoComplete="current-password"
+                  minLength={8}
                   required
                   value={data.password}
                   disabled={loading}
@@ -388,6 +442,7 @@ const Login = () => {
                     type={showPassword ? "text" : "password"}
                     name="newPassword"
                     placeholder="Enter new password"
+                    minLength={8}
                     required
                     value={newPassword}
                     disabled={resetPasswordLoading}
@@ -477,7 +532,7 @@ const Login = () => {
               <p>Or</p>
               <span></span>
             </div>
-            <button type="button" className="google-button">
+            <button type="button" className="google-button" onClick={handleGoogleLogin}>
               <span className="google-icon">G</span>
               Sign In with Google
             </button>
@@ -497,6 +552,7 @@ const Login = () => {
             </button>
           )}
         </p>
+      </div>
       </div>
     </div>
   );

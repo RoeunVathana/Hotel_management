@@ -1,4 +1,4 @@
-const { User, UserProfile, Role, Permission, sequelize } = require("../models");
+const { User, UserProfile, Role, Permission, UserRole, sequelize } = require("../models");
 const { logError } = require("../middlewares/logError");
 const bcrypt = require("bcrypt");
 const { Op } = require("sequelize");
@@ -8,6 +8,12 @@ const buildPhotoPath = (file) => {
   if (!file) return null;
   return `/image/${file.filename}`;
 };
+
+const activeStatus = "ACTIVE";
+const getLockPolicy = () => ({
+  maxAttempts: Math.max(Number(process.env.AUTH_MAX_FAILED_LOGINS || 5), 1),
+  lockMinutes: Math.max(Number(process.env.AUTH_LOCK_MINUTES || 15), 1),
+});
 
 // ====================== GET USERS ======================
 const getAllUsers = async (req, res) => {
@@ -89,6 +95,15 @@ const registerUser = async (req, res) => {
       address,
     } = req.body || {};
 
+    if (!String(username || "").trim()) {
+      await t.rollback();
+      return res.status(400).json({ success: false, message: "Username is required" });
+    }
+    if (String(password || "").length < 8) {
+      await t.rollback();
+      return res.status(400).json({ success: false, message: "Password must be at least 8 characters long" });
+    }
+
     // Get uploaded file
     const file = req.files?.[0];
     const image = buildPhotoPath(file);
@@ -116,6 +131,7 @@ const registerUser = async (req, res) => {
       {
         username,
         password: hashedPassword,
+        status: activeStatus,
       },
       {
         transaction: t,
@@ -203,6 +219,7 @@ const updateUser = async (req, res) => {
 
     if (password) {
       updateUserData.password = await bcrypt.hash(password, 10);
+      updateUserData.token_version = Number(user.token_version || 0) + 1;
     }
 
     await user.update(updateUserData, {
@@ -216,21 +233,20 @@ const updateUser = async (req, res) => {
       transaction: t,
     });
 
-    const updateProfileData = {
-      first_name,
-      last_name,
-      gender,
-      phone,
-      address,
-    };
+    const updateProfileData = {};
+    for (const [field, value] of Object.entries({ first_name, last_name, gender, phone, address })) {
+      if (value !== undefined) updateProfileData[field] = value;
+    }
 
     if (file) {
       updateProfileData.image = buildPhotoPath(file);
     }
 
-    await profile.update(updateProfileData, {
-      transaction: t,
-    });
+    if (profile) {
+      await profile.update(updateProfileData, { transaction: t });
+    } else {
+      await UserProfile.create({ user_id: id, ...updateProfileData }, { transaction: t });
+    }
 
     await t.commit();
 
@@ -239,7 +255,7 @@ const updateUser = async (req, res) => {
       message: "User updated successfully",
     });
   } catch (error) {
-    await t.rollback();
+    if (!t.finished) await t.rollback();
     logError("updateUser", error, res);
   }
 };
@@ -250,6 +266,11 @@ const deleteUser = async (req, res) => {
 
   try {
     const { id } = req.params;
+
+    if (Number(req.user?.data?.id) === Number(id)) {
+      await t.rollback();
+      return res.status(400).json({ success: false, message: "You cannot delete your own account" });
+    }
 
     const user = await User.findByPk(id, {
       transaction: t,
@@ -285,7 +306,7 @@ const deleteUser = async (req, res) => {
       message: "User deleted successfully",
     });
   } catch (error) {
-    await t.rollback();
+    if (!t.finished) await t.rollback();
     logError("deleteUser", error, res);
   }
 };
@@ -293,11 +314,8 @@ const deleteUser = async (req, res) => {
 const LoginUser = async (req, res) => {
   try {
     const { username, password } = req.body || {};
-    if(!username){
-      return res.status(400).json({
-        success: false,
-        message: "username is required",
-      })
+    if (!String(username || "").trim() || !String(password || "")) {
+      return res.status(400).json({ success: false, message: "Username and password are required" });
     }
 
     const user = await User.findOne({
@@ -328,26 +346,36 @@ const LoginUser = async (req, res) => {
       ],
     });
 
-    if (!user) {
-      return res.status(404).json({
-        success: false,
-        message: "User not found",
-      });
+    if (!user) return res.status(401).json({ success: false, message: "Invalid username or password" });
+
+    if (String(user.status || activeStatus).toUpperCase() !== activeStatus) {
+      return res.status(403).json({ success: false, message: "This user account is inactive" });
+    }
+
+    if (user.locked_until && new Date(user.locked_until).getTime() > Date.now()) {
+      return res.status(423).json({ success: false, message: "Too many attempts. Try again later" });
     }
 
     const isPasswordValid = await bcrypt.compare(password, user.password);
 
     if (!isPasswordValid) {
-      return res.status(401).json({
-        success: false,
-        message: "Invalid password",
-      });
+      const policy = getLockPolicy();
+      const attempts = Number(user.failed_login_attempts || 0) + 1;
+      const update = { failed_login_attempts: attempts };
+      if (attempts >= policy.maxAttempts) {
+        update.locked_until = new Date(Date.now() + policy.lockMinutes * 60 * 1000);
+        update.failed_login_attempts = 0;
+      }
+      await user.update(update);
+      return res.status(401).json({ success: false, message: "Invalid username or password" });
     }
+
+    await user.update({ failed_login_attempts: 0, locked_until: null, last_login_at: new Date() });
 
     // Flatten permissions
     const permissions = [];
 
-    user.roles.forEach((role) => {
+    user.roles.filter((role) => role.status !== false).forEach((role) => {
       role.permissions.forEach((permission) => {
         permissions.push(permission);
       });
@@ -361,6 +389,7 @@ const LoginUser = async (req, res) => {
       id: user.id,
       username: user.username,
       status: user.status,
+      token_version: user.token_version || 0,
       profile: user.profile,
       roles: user.roles,
       permissions: uniquePermissions,
@@ -382,6 +411,61 @@ const getAccessToken = async (paramData) => {
     expiresIn: "1d",
   });
   return access_token;
+};
+
+const getCurrentUser = async (req, res) => {
+  const user = req.user?.data || req.user;
+  return res.status(200).json({ success: true, message: "Current user fetched successfully", data: user });
+};
+
+const updateUserStatus = async (req, res) => {
+  try {
+    const { id } = req.params;
+    const status = String(req.body?.status || "").toUpperCase();
+    if (!id) return res.status(400).json({ success: false, message: "User id is required" });
+    if (!["ACTIVE", "INACTIVE"].includes(status)) return res.status(400).json({ success: false, message: "Status must be ACTIVE or INACTIVE" });
+    if (Number(req.user?.data?.id) === Number(id) && status !== activeStatus) {
+      return res.status(400).json({ success: false, message: "You cannot deactivate your own account" });
+    }
+
+    const user = await User.findByPk(id);
+    if (!user) return res.status(404).json({ success: false, message: "User not found" });
+    await user.update({ status, token_version: Number(user.token_version || 0) + 1 });
+    return res.status(200).json({ success: true, message: "User status updated successfully", data: { id: user.id, status: user.status } });
+  } catch (error) {
+    return logError("updateUserStatus", error, res);
+  }
+};
+
+const updateUserRoles = async (req, res) => {
+  const t = await User.sequelize.transaction();
+  try {
+    const { id } = req.params;
+    const roleIds = [...new Set((Array.isArray(req.body?.role_ids) ? req.body.role_ids : []).map(Number).filter(Boolean))];
+    if (!id) {
+      await t.rollback();
+      return res.status(400).json({ success: false, message: "User id is required" });
+    }
+    const user = await User.findByPk(id, { transaction: t, lock: t.LOCK.UPDATE });
+    if (!user) {
+      await t.rollback();
+      return res.status(404).json({ success: false, message: "User not found" });
+    }
+    const roles = await Role.findAll({ where: { id: roleIds }, transaction: t });
+    const activeRoles = roles.filter((role) => role.status !== false);
+    if (activeRoles.length !== roleIds.length) {
+      await t.rollback();
+      return res.status(400).json({ success: false, message: "One or more selected roles are invalid or inactive" });
+    }
+    await UserRole.destroy({ where: { user_id: id }, transaction: t });
+    if (roleIds.length) await UserRole.bulkCreate(roleIds.map((role_id) => ({ user_id: id, role_id })), { transaction: t });
+    await user.update({ token_version: Number(user.token_version || 0) + 1 }, { transaction: t });
+    await t.commit();
+    return res.status(200).json({ success: true, message: "User roles updated successfully", data: activeRoles });
+  } catch (error) {
+    if (!t.finished) await t.rollback();
+    return logError("updateUserRoles", error, res);
+  }
 };
 
 const handleRefreshToken = async (req, res) => {
@@ -427,5 +511,8 @@ module.exports = {
   updateUser,
   deleteUser,
   LoginUser,
+  getCurrentUser,
+  updateUserStatus,
+  updateUserRoles,
   handleRefreshToken, // Exporting the function handler
 };

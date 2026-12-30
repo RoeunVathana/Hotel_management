@@ -1,0 +1,176 @@
+.hotel-process-page { color: #1f2a37; }
+.hotel-process-hero,.hotel-process-section-heading,.hotel-stage-top,.pos-stage,.responsibility-grid > div { display: flex; align-items: center; }
+.hotel-process-hero { justify-content: space-between; gap: 24px; margin: 20px 0; padding: 26px; border-radius: 15px; background: linear-gradient(135deg,#172036,#2c4561); color: #fff; }
+.hotel-process-hero h1 { max-width: 720px; margin: 7px 0 10px; font-size: clamp(25px,4vw,40px); line-height: 1.08; }.hotel-process-hero p { max-width: 750px; margin: 0; color: #d8e2eb; line-height: 1.6; }.hotel-process-eyebrow { color: #f8d998; font-size: 11px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; }.hotel-process-hero-icon { display: grid; place-items: center; width: 100px; height: 100px; flex: 0 0 auto; border-radius: 24px; background: rgba(255,255,255,.12); color: #f8d998; }
+.hotel-process-section { margin-bottom: 18px; padding: 20px; border-radius: 13px; background: #fff; box-shadow: 0 2px 8px rgba(30,55,75,.07); }.hotel-process-section-heading { justify-content: space-between; gap: 16px; margin-bottom: 18px; }.hotel-process-section h2 { margin: 0; font-size: 19px; }.hotel-process-section-heading p { margin: 5px 0 0; color: #718096; font-size: 13px; }.hotel-process-link,.hotel-stage-card > a { display: inline-flex; align-items: center; gap: 6px; color: #087e93; font-size: 12px; font-weight: 800; text-decoration: none; white-space: nowrap; }
+.hotel-stage-grid { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: 12px; }.hotel-stage-card { min-height: 245px; padding: 15px; border: 1px solid #e7edf1; border-radius: 11px; background: #fbfdfe; }.hotel-stage-top { justify-content: space-between; }.hotel-stage-number { color: #c59d5f; font-size: 22px; font-weight: 900; }.hotel-stage-icon { display: grid; place-items: center; width: 34px; height: 34px; border-radius: 9px; background: #e8f5f6; color: #087e93; }.hotel-stage-icon svg { width: 18px; }.hotel-stage-card h3 { margin: 15px 0 4px; color: #263b48; }.hotel-stage-owner { color: #6b7d83; font-size: 11px; font-weight: 700; }.hotel-stage-states { margin: 12px 0; padding: 6px 8px; border-radius: 6px; background: #eef4f8; color: #4d6974; font-size: 10px; font-weight: 800; }.hotel-stage-card p { min-height: 52px; margin: 0 0 14px; color: #718096; font-size: 12px; line-height: 1.5; }
+.pos-stage-grid { display: grid; grid-template-columns: repeat(5,1fr); gap: 10px; }.pos-stage { position: relative; align-items: flex-start; flex-direction: column; min-height: 118px; padding: 14px; border-radius: 10px; background: #f4f8fa; }.pos-stage > span { display: grid; place-items: center; width: 27px; height: 27px; margin-bottom: 10px; border-radius: 50%; background: #16a6b8; color: #fff; font-size: 12px; font-weight: 900; }.pos-stage strong { color: #29434f; font-size: 13px; }.pos-stage p { margin: 7px 0 0; color: #718096; font-size: 11px; line-height: 1.45; }.pos-stage-arrow { position: absolute; top: 21px; right: -15px; z-index: 2; color: #c59d5f; }
+.hotel-responsibility-section h2 { margin: 0 0 14px; font-size: 19px; }.responsibility-grid { display: grid; grid-template-columns: repeat(4,1fr); gap: 10px; }.responsibility-grid > div { align-items: flex-start; flex-direction: column; gap: 7px; padding: 14px; border-radius: 9px; background: #f8fafb; color: #087e93; }.responsibility-grid strong { color: #29434f; font-size: 13px; }.responsibility-grid span { color: #718096; font-size: 11px; line-height: 1.4; }
+@media (max-width:1100px) { .hotel-stage-grid { grid-template-columns: repeat(2,1fr); }.pos-stage-grid { grid-template-columns: repeat(3,1fr); }.pos-stage-arrow { display: none; }.responsibility-grid { grid-template-columns: repeat(2,1fr); } }
+@media (max-width:650px) { .hotel-process-hero { align-items: flex-start; flex-direction: column; }.hotel-process-hero-icon { width: 65px; height: 65px; }.hotel-process-section-heading { align-items: flex-start; flex-direction: column; }.hotel-stage-grid,.pos-stage-grid,.responsibility-grid { grid-template-columns: 1fr; } }
+
+body.dark-mode .hotel-process-page { color: #eef5e9; }
+body.dark-mode .hotel-process-section { border: 1px solid rgba(255,255,255,.08); background: #1b291d; box-shadow: 0 10px 24px rgba(0,0,0,.18); }
+body.dark-mode .hotel-process-section-heading h2,
+body.dark-mode .hotel-stage-card h3,
+body.dark-mode .responsibility-grid strong { color: #eef5e9; }
+body.dark-mode .hotel-process-section-heading p,
+body.dark-mode .hotel-stage-owner,
+body.dark-mode .hotel-stage-card p,
+body.dark-mode .responsibility-grid span { color: #a7b6a7; }
+body.dark-mode .hotel-stage-card { border-color: rgba(255,255,255,.08); background: #223525; }
+body.dark-mode .hotel-stage-states { background: rgba(185,214,54,.12); color: #d2e889; }
+body.dark-mode .pos-stage { background: #223525; }
+body.dark-mode .pos-stage strong { color: #eef5e9; }
+body.dark-mode .pos-stage p { color: #a7b6a7; }
+body.dark-mode .responsibility-grid > div { background: #223525; }
+
+/* Interactive 360° guest journey */
+.hotel-process-hero {
+  position: relative;
+  min-height: 205px;
+  overflow: hidden;
+  border: 1px solid rgba(255,255,255,.12);
+  background:
+    radial-gradient(circle at 84% 20%, rgba(101, 214, 221, .22), transparent 28%),
+    linear-gradient(135deg, #102c43 0%, #1a4160 58%, #234f6b 100%);
+  box-shadow: 0 18px 36px rgba(16, 44, 67, .18);
+}
+
+.hotel-process-hero::after {
+  position: absolute;
+  right: -90px;
+  bottom: -130px;
+  width: 360px;
+  height: 360px;
+  border: 1px solid rgba(255,255,255,.1);
+  border-radius: 50%;
+  content: "";
+  transform: rotateX(62deg) rotateZ(-18deg);
+}
+
+.hotel-process-hero > div:first-child { position: relative; z-index: 1; }
+.hotel-process-hero-icon.hotel-process-hero-orbit {
+  position: relative;
+  width: 126px;
+  height: 126px;
+  border: 1px solid rgba(255,255,255,.18);
+  border-radius: 32px;
+  background: rgba(255,255,255,.09);
+  perspective: 500px;
+  transform-style: preserve-3d;
+}
+
+.hotel-process-hero-orbit > svg { position: relative; z-index: 2; filter: drop-shadow(0 6px 10px rgba(0,0,0,.18)); }
+.hero-orbit-ring { position: absolute; inset: 22px; border: 1px solid rgba(248,217,152,.55); border-radius: 50%; transform-style: preserve-3d; }
+.hero-orbit-ring-one { animation: process-orbit-spin 11s linear infinite; transform: rotateX(62deg) rotateY(18deg); }
+.hero-orbit-ring-two { inset: 14px 29px; border-color: rgba(112, 222, 226, .55); animation: process-orbit-spin-reverse 8s linear infinite; transform: rotateX(70deg) rotateZ(58deg); }
+.hero-orbit-dot { position: absolute; z-index: 3; width: 8px; height: 8px; border-radius: 50%; box-shadow: 0 0 0 5px rgba(255,255,255,.08), 0 0 18px currentColor; }
+.hero-orbit-dot-one { top: 20px; right: 25px; background: #f8d998; color: #f8d998; }
+.hero-orbit-dot-two { bottom: 20px; left: 22px; background: #70dee2; color: #70dee2; }
+
+.hotel-journey-360 {
+  display: grid;
+  grid-template-columns: minmax(250px, .78fr) minmax(0, 1.5fr);
+  gap: 28px;
+  align-items: center;
+  margin: 20px 0;
+  padding: 26px 30px;
+  overflow: hidden;
+  border: 1px solid #dce9ee;
+  border-radius: 20px;
+  background: linear-gradient(135deg, #f9fcfd 0%, #eef8fa 100%);
+  box-shadow: 0 15px 32px rgba(30, 84, 103, .08);
+}
+
+.journey-360-visual {
+  position: relative;
+  display: grid;
+  width: min(100%, 300px);
+  aspect-ratio: 1;
+  margin: 0 auto;
+  place-items: center;
+  perspective: 900px;
+  transform-style: preserve-3d;
+}
+
+.journey-360-visual::before,
+.journey-360-visual::after {
+  position: absolute;
+  border-radius: 50%;
+  content: "";
+}
+
+.journey-360-visual::before { inset: 18%; border: 1px solid rgba(14,141,163,.14); transform: translateZ(-26px); }
+.journey-360-visual::after { inset: 28%; background: radial-gradient(circle, rgba(184,214,61,.23), transparent 68%); filter: blur(8px); transform: translateZ(-40px); }
+.journey-orbit { position: absolute; inset: 6%; border: 1px solid rgba(14,141,163,.34); border-radius: 50%; transform-style: preserve-3d; }
+.journey-orbit span { position: absolute; width: 13px; height: 13px; border: 3px solid #fff; border-radius: 50%; background: #0e8da3; box-shadow: 0 0 0 4px rgba(14,141,163,.12), 0 8px 18px rgba(14,141,163,.24); }
+.journey-orbit span:nth-child(1) { top: -7px; left: 36%; }
+.journey-orbit span:nth-child(2) { right: 8%; bottom: 23%; background: #d7aa43; }
+.journey-orbit span:nth-child(3) { bottom: 4%; left: 18%; background: #b8d63d; }
+.journey-orbit-one { transform: rotateX(67deg) rotateY(-13deg) rotateZ(12deg); animation: journey-orbit-one 17s linear infinite; }
+.journey-orbit-two { inset: 15%; border-color: rgba(215,170,67,.38); transform: rotateX(66deg) rotateY(23deg) rotateZ(-40deg); animation: journey-orbit-two 12s linear infinite reverse; }
+.journey-orbit-three { inset: 25%; border-color: rgba(184,214,61,.4); transform: rotateX(72deg) rotateY(-32deg) rotateZ(58deg); animation: journey-orbit-three 9s linear infinite; }
+.hotel-journey-360.is-playing .journey-orbit { animation-play-state: running; }
+.hotel-journey-360.is-paused .journey-orbit { animation-play-state: paused; }
+.journey-core { position: relative; z-index: 4; display: grid; width: 112px; height: 112px; place-items: center; align-content: center; gap: 3px; border: 8px solid rgba(255,255,255,.76); border-radius: 50%; background: linear-gradient(145deg, #113850, #0e8da3); color: #fff; box-shadow: 0 22px 35px rgba(12, 71, 91, .22), inset 0 0 0 1px rgba(255,255,255,.22); transform: translateZ(30px); }
+.journey-core strong { font-size: 25px; line-height: 1; }
+.journey-core small { color: #c9f0ef; font-size: 8px; font-weight: 900; letter-spacing: .16em; }
+.journey-depth-shadow { position: absolute; right: 16%; bottom: 9%; width: 56%; height: 18px; border-radius: 50%; background: rgba(25, 63, 78, .17); filter: blur(9px); transform: rotateX(65deg) translateZ(-50px); }
+.journey-360-copy { min-width: 0; }
+.journey-360-heading { display: flex; align-items: baseline; gap: 12px; margin-top: 8px; }
+.journey-360-heading > span { color: #d7aa43; font-size: 18px; font-weight: 900; }
+.journey-360-heading h2 { margin: 0; color: #173c58; font-size: clamp(24px, 4vw, 36px); letter-spacing: -.03em; }
+.journey-360-owner { margin: 8px 0 0; color: #0e8da3; font-size: 12px; font-weight: 800; }
+.journey-360-owner b { padding: 0 5px; color: #d7aa43; }
+.journey-360-description { max-width: 680px; margin: 14px 0 0; color: #617984; font-size: 14px; line-height: 1.6; }
+.journey-progress { height: 5px; margin-top: 19px; overflow: hidden; border-radius: 999px; background: #dbecef; }
+.journey-progress span { display: block; height: 100%; border-radius: inherit; background: linear-gradient(90deg, #0e8da3, #b8d63d); transition: width .45s ease; }
+.journey-360-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 16px; margin-top: 18px; }
+.journey-play-button { display: inline-flex; align-items: center; gap: 7px; padding: 9px 12px; border: 1px solid #b9dfe4; border-radius: 10px; background: #fff; color: #087186; font-size: 12px; font-weight: 800; cursor: pointer; }
+.journey-play-button:hover { border-color: #0e8da3; background: #e9f7f8; }
+.journey-steps { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 21px; }
+.journey-steps button { position: relative; display: grid; width: 28px; height: 28px; place-items: center; border: 1px solid #cbdfe3; border-radius: 50%; background: rgba(255,255,255,.7); color: #78909a; font-size: 9px; font-weight: 900; cursor: pointer; transition: transform .2s ease, background .2s ease, color .2s ease; }
+.journey-steps button:hover { transform: translateY(-2px); }
+.journey-steps button.active { border-color: #0e8da3; background: #0e8da3; color: #fff; box-shadow: 0 5px 12px rgba(14,141,163,.22); }
+.journey-steps i { position: absolute; top: 50%; right: -8px; width: 7px; height: 1px; background: #cbdfe3; content: ""; }
+.journey-steps button:last-child i { display: none; }
+
+.hotel-stage-card { position: relative; overflow: hidden; transition: transform .24s ease, border-color .24s ease, box-shadow .24s ease; }
+.hotel-stage-card::after { position: absolute; right: -20px; bottom: -25px; width: 84px; height: 84px; border: 1px solid rgba(14,141,163,.1); border-radius: 50%; content: ""; }
+.hotel-stage-card:hover,
+.hotel-stage-card.is-active { border-color: #8acbd3; box-shadow: 0 13px 25px rgba(14, 141, 163, .1); transform: translateY(-4px); }
+.hotel-stage-number { padding: 0; border: 0; background: transparent; color: #c59d5f; font: inherit; font-size: 22px; font-weight: 900; cursor: pointer; }
+.hotel-stage-number:hover { color: #0e8da3; }
+
+@keyframes process-orbit-spin { to { transform: rotateX(62deg) rotateY(18deg) rotateZ(360deg); } }
+@keyframes process-orbit-spin-reverse { to { transform: rotateX(70deg) rotateZ(-302deg); } }
+@keyframes journey-orbit-one { to { transform: rotateX(67deg) rotateY(-13deg) rotateZ(372deg); } }
+@keyframes journey-orbit-two { to { transform: rotateX(66deg) rotateY(23deg) rotateZ(-400deg); } }
+@keyframes journey-orbit-three { to { transform: rotateX(72deg) rotateY(-32deg) rotateZ(418deg); } }
+
+body.dark-mode .hotel-process-hero { box-shadow: 0 18px 36px rgba(0,0,0,.22); }
+body.dark-mode .hotel-journey-360 { border-color: rgba(181,218,222,.14); background: linear-gradient(135deg, #132b3b 0%, #173447 100%); box-shadow: 0 15px 32px rgba(0,0,0,.2); }
+body.dark-mode .journey-360-heading h2 { color: #eef7f7; }
+body.dark-mode .journey-360-owner { color: #8be0e8; }
+body.dark-mode .journey-360-description { color: #a7c0c7; }
+body.dark-mode .journey-progress { background: rgba(181,218,222,.14); }
+body.dark-mode .journey-play-button { border-color: rgba(181,218,222,.2); background: #1c3a4b; color: #8be0e8; }
+body.dark-mode .journey-steps button { border-color: rgba(181,218,222,.2); background: rgba(255,255,255,.06); color: #9bb6be; }
+body.dark-mode .journey-steps button.active { border-color: #4ac0cf; background: #218fa0; color: #fff; }
+body.dark-mode .hotel-stage-card:hover,
+body.dark-mode .hotel-stage-card.is-active { border-color: rgba(74,192,207,.62); box-shadow: 0 13px 25px rgba(0,0,0,.2); }
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-orbit-ring-one,
+  .hero-orbit-ring-two,
+  .journey-orbit { animation: none; }
+  .hotel-stage-card,
+  .journey-steps button { transition: none; }
+}
+
+@media (max-width: 760px) {
+  .hotel-journey-360 { grid-template-columns: 1fr; padding: 22px; }
+  .journey-360-visual { width: min(100%, 245px); }
+  .hotel-process-hero-orbit { width: 94px !important; height: 94px !important; }
+}

@@ -109,3 +109,96 @@ code {
   padding: 4px 8px;
   background: var(--code-bg);
 } */
+@import url("https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap");
+
+:root {
+  --hotel-navy: #26352d;
+  --hotel-navy-deep: #1b261f;
+  --hotel-ink: #25322c;
+  --hotel-muted: #7f8b82;
+  --hotel-teal: #9ebd24;
+  --hotel-teal-dark: #7e9816;
+  --hotel-gold: #d7ad4f;
+  --hotel-cream: #f8faf7;
+  --hotel-card: #ffffff;
+  --hotel-line: #e7eee4;
+  --hotel-shadow: 0 12px 34px rgba(66, 89, 55, 0.07);
+  font-family: "DM Sans", "Segoe UI", sans-serif;
+  color: var(--hotel-ink);
+  background: var(--hotel-cream);
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  min-width: 320px;
+  min-height: 100%;
+  margin: 0;
+}
+
+body {
+  background: var(--hotel-cream);
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: 3px solid rgba(14, 154, 168, 0.32);
+  outline-offset: 2px;
+}
+
+/* Babel Operations visual system */
+:root {
+  --hotel-cream: #f2f6f4;
+  --hotel-card: #ffffff;
+  --hotel-ink: #153246;
+  --hotel-muted: #758893;
+  --hotel-line: #dfe9e7;
+  --hotel-teal: #0b8795;
+  --hotel-teal-dark: #076c78;
+  --hotel-lime: #b8d33a;
+  --hotel-gold: #d9ad45;
+  --hotel-coral: #e38d7f;
+  --hotel-navy: #163347;
+  --hotel-shadow: 0 18px 42px rgba(22, 56, 68, .075);
+}
+
+body {
+  background:
+    radial-gradient(circle at 92% -10%, rgba(184, 211, 58, .13), transparent 30rem),
+    linear-gradient(135deg, #f5f8f6 0%, var(--hotel-cream) 52%, #edf4f2 100%);
+  color: var(--hotel-ink);
+}
+
+body.dark-mode {
+  --hotel-cream: #0d1b23;
+  --hotel-card: #152a33;
+  --hotel-ink: #edf7f5;
+  --hotel-muted: #a0b7bd;
+  --hotel-line: rgba(190, 224, 224, .13);
+  --hotel-teal: #55c3cc;
+  --hotel-teal-dark: #8ce2e5;
+  --hotel-shadow: 0 20px 48px rgba(0, 0, 0, .22);
+  background:
+    radial-gradient(circle at 92% -10%, rgba(184, 211, 58, .12), transparent 28rem),
+    linear-gradient(135deg, #0c1820 0%, #10242d 100%);
+}
+
+::selection { color: #fff; background: var(--hotel-teal); }

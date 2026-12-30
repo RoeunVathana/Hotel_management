@@ -1,12 +1,11 @@
 .hero {
-    margin-top: 75px;
-    height: calc(100vh);
+    min-height: calc(100vh - 70px);
     width: 100%;
     position: relative;
 
     background-image: url("../../../.././public//imageCover//cover.webp"); /* Change to your image */
     background-size: cover;
-    background-position: center;
+    background-position: center 58%;
     background-repeat: no-repeat;
 
     display: flex;
@@ -18,7 +17,9 @@
 .overlay {
     position: absolute; 
     inset: 0;
-    background: rgba(0, 0, 0, 0.35);
+    background:
+        linear-gradient(180deg, rgba(10, 27, 36, .35), rgba(10, 27, 36, .66)),
+        linear-gradient(90deg, rgba(10, 27, 36, .3), transparent 65%);
 }
 
 .hero-content {
@@ -26,26 +27,41 @@
     z-index: 2;
     color: white;
     text-align: center;
-    width: 90%;
-    max-width: 900px;
+    width: min(calc(100% - 40px), 1180px);
+    padding: clamp(46px, 8vh, 88px) 28px;
+}
+
+.hero-kicker {
+    display: inline-block;
+    margin-bottom: 18px;
+    color: #d6ed73;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: .18em;
+    text-transform: uppercase;
 }
 
 .hero-content h1 {
-    font-size: 4rem;
+    font-family: "DM Sans", "Segoe UI", sans-serif;
+    max-width: 760px;
+    font-size: clamp(3rem, 5.5vw, 5.6rem);
     font-weight: 900;
-    letter-spacing: 8px;
+    letter-spacing: -.025em;
+    line-height: .95;
     margin-bottom: 20px;
     text-transform: uppercase;
 }
 
 .hero-content p {
-    font-size: 1.2rem;
+    max-width: 680px;
+    margin-inline: auto;
+    font-size: clamp(1rem, 2vw, 1.2rem);
     font-weight: 500;
     margin-bottom: 15px;
 }
 
 .hero-content h5 {
-    font-size: 1.3rem;
+    font-size: clamp(1rem, 2.2vw, 1.3rem);
     font-weight: 600;
     margin-bottom: 35px;
 }
@@ -54,15 +70,26 @@
     background: #f8d998;
     color: #222;
     border: none;
-    padding: 15px 45px;
+    padding: 14px 36px;
     border-radius: 40px;
     font-size: 18px;
     font-weight: 600;
     cursor: pointer;
-    transition: 0.3s;
+    text-decoration: none;
+    box-shadow: 0 12px 22px rgba(0,0,0,.18);
+    transition: transform 0.25s ease, background 0.25s ease, box-shadow 0.25s ease;
 }
 
 .book-btn:hover {
     background: #f4c96b;
     transform: translateY(-3px);
+    box-shadow: 0 17px 28px rgba(0,0,0,.25);
+}
+
+@media (max-width: 576px) {
+    .hero { min-height: 620px; }
+    .hero-content { padding: 46px 20px; }
+    .hero-content h1 { line-height: 1.04; }
+    .hero-content p { line-height: 1.6; }
+    .hero-content h5 { line-height: 1.5; margin-bottom: 26px; }
 }

@@ -37,7 +37,7 @@ const getAllStaffs = async (req, res) => {
       return {
         ...plain,
         room_id: firstStaffRoom?.room.room_number || null,
-        room: firstStaffRoom?.room || null, 
+        room: firstStaffRoom?.room || null,
       };
     });
 

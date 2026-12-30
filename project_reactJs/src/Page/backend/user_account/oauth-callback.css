@@ -1,0 +1,12 @@
+.oauth-callback-page { display: grid; place-items: center; min-height: 100vh; padding: 24px; box-sizing: border-box; background: radial-gradient(circle at top right, #dcecc0, transparent 42%), #eef4f0; }
+.oauth-callback-card { width: min(100%, 430px); padding: 38px 32px; border: 1px solid #dbe8df; border-radius: 22px; color: #173243; background: rgba(255,255,255,.94); box-shadow: 0 22px 60px rgba(26, 65, 53, .13); text-align: center; }
+.oauth-callback-icon { display: grid; place-items: center; width: 58px; height: 58px; margin: 0 auto 18px; border-radius: 17px; color: #fff; background: #0b8b9f; }
+.oauth-callback-kicker { color: #8cab1d; font-size: 11px; font-weight: 800; letter-spacing: .14em; }
+.oauth-callback-card h1 { margin: 10px 0 8px; font-size: 25px; }
+.oauth-callback-card p { margin: 0; color: #6a7d85; line-height: 1.6; }
+.oauth-callback-loader { margin-top: 22px; color: #0b8b9f; animation: oauth-spin 1s linear infinite; }
+.oauth-callback-card button { margin-top: 22px; border: 0; border-radius: 9px; padding: 11px 18px; color: #fff; background: #0b8b9f; font: inherit; font-weight: 700; cursor: pointer; }
+body.dark-mode .oauth-callback-page { background: #101a13; }
+body.dark-mode .oauth-callback-card { border-color: rgba(255,255,255,.12); color: #eef5e9; background: #1b291d; }
+body.dark-mode .oauth-callback-card p { color: #a7b6a7; }
+@keyframes oauth-spin { to { transform: rotate(360deg); } }

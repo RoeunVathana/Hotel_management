@@ -1,8 +1,14 @@
-import {Navigate, Outlet} from 'react-router-dom'
+import { Navigate, Outlet } from "react-router-dom";
+import { getStoreUser, isTokenExpired, removeStoreUser } from "../../localStorage/userStore";
 
 const Protect = () => {
-  const token = localStorage.getItem('userToken')
-  return token ? <Outlet /> : <Navigate to="/login" />
-}
+  const token = getStoreUser();
+  if (!token || isTokenExpired(token)) {
+    removeStoreUser();
+    return <Navigate to="/login" replace />;
+  }
 
-export default Protect
+  return <Outlet />;
+};
+
+export default Protect;

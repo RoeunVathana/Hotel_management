@@ -16,7 +16,7 @@ import LightMode from "../DartMode/LightMode";
 import Request from "../../util/Request";
 import { alertError, alertSuccess } from "../../../swertalert/AlertSuccess";
 import PopupBooking from "./PopupBooking";
-import PopupWalkRg from "./PopupWalkRg";
+import BookingWizard from "./BookingWizard";
 
 const Reservation = () => {
   const [status, setStatus] = useState("All Statuses");
@@ -33,7 +33,7 @@ const Reservation = () => {
   const [pendingEmployeeAction, setPendingEmployeeAction] = useState(null);
 
   const [isBookingPopupOpen, setIsBookingPopupOpen] = useState(false);
-  const [isWalkinPopupOpen, setIsWalkinPopupOpen] = useState(false);
+  const [isBookingWizardOpen, setIsBookingWizardOpen] = useState(false);
   const [selectedReservation, setSelectedReservation] = useState(null);
 
   // =========================================================
@@ -487,7 +487,7 @@ const Reservation = () => {
           <button
             type="button"
             className="create-booking-btn"
-            onClick={() => setIsWalkinPopupOpen(true)}
+            onClick={() => setIsBookingWizardOpen(true)}
           >
             <Plus size={18} />
             Create New Booking
@@ -731,16 +731,12 @@ const Reservation = () => {
         </div>
       )}
 
-      {
-        isWalkinPopupOpen && (
-          <div className="popup-walkin-container">
-            <PopupWalkRg
-              onClose={() => setIsWalkinPopupOpen(false)}
-              onCreated={refreshReservations}
-            />
-          </div>
-        )
-      }
+      {isBookingWizardOpen && (
+        <BookingWizard
+          onClose={() => setIsBookingWizardOpen(false)}
+          onCreated={refreshReservations}
+        />
+      )}
       {pendingEmployeeAction && (
         <div
           className="reservation-employee-overlay"

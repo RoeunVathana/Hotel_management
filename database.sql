@@ -276,6 +276,7 @@ CREATE TABLE service_orders (
     quantity INT DEFAULT 1,
     total DECIMAL(10,2),
     order_date DATETIME,
+    status VARCHAR(30) DEFAULT 'Requested',
     CONSTRAINT fk_service_reservation
         FOREIGN KEY (reservation_id)
         REFERENCES reservations(reservation_id)

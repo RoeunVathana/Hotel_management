@@ -4,12 +4,14 @@ const {
   updateCheckOut,
   deleteCheckOut,
 } = require("../controllers/CheckOut.controller");
+const { validate_token } = require("../middlewares/auth");
 
 const checkOutRoute = (app) => {
-  app.get("/api/checkOut", GetAllCheckOut);
-  app.post("/api/checkOut", createCheckOut);
-  app.put("/api/checkOut/:id", updateCheckOut);
-  app.delete("/api/checkOut/:id", deleteCheckOut);
+  const authenticated = validate_token();
+  app.get("/api/checkOut", authenticated, GetAllCheckOut);
+  app.post("/api/checkOut", authenticated, createCheckOut);
+  app.put("/api/checkOut/:id", authenticated, updateCheckOut);
+  app.delete("/api/checkOut/:id", authenticated, deleteCheckOut);
 };
 
 module.exports = checkOutRoute;

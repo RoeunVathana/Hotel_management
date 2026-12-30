@@ -27,9 +27,11 @@ const CheckOut = () => {
     }
   };
 
+  /* eslint-disable react-hooks/set-state-in-effect */
   useEffect(() => {
     fetchCheckOut();
   }, []);
+  /* eslint-enable react-hooks/set-state-in-effect */
 
   // =====================================================
   // FILTER DATA

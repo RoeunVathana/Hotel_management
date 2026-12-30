@@ -11,3 +11,100 @@ body.light-mode .dashboard {
   background: #f1f3f6;
 }
 
+.admin-room-preview {
+  width: 132px;
+  height: 78px;
+  border-radius: 11px;
+}
+
+.admin-room-preview .room-360-label {
+  top: 6px;
+  right: 6px;
+  left: 6px;
+}
+
+.admin-room-preview .room-360-label span {
+  padding: 3px 5px;
+  border-radius: 5px;
+  font-size: 8px;
+}
+
+.admin-room-preview .room-360-label small { display: none; }
+
+.admin-room-preview .room-360-controls {
+  right: 5px;
+  bottom: 5px;
+  left: auto;
+  gap: 2px;
+  padding: 2px;
+  border-radius: 7px;
+}
+
+.admin-room-preview .room-360-controls button {
+  min-width: 22px;
+  min-height: 19px;
+  padding: 2px 4px;
+  border-radius: 5px;
+  font-size: 8px;
+}
+
+.admin-room-preview .room-360-control-label { display: none; }
+.admin-room-preview .room-360-control-icon { display: inline-flex; font-size: 12px; line-height: 1; }
+
+.btn-preview {
+  border: 1px solid #b8dfe0;
+  border-radius: 8px;
+  background: #effafa;
+  color: #087f8d;
+  cursor: pointer;
+  font-weight: 700;
+}
+
+.btn-preview:hover {
+  border-color: #0e98a6;
+  background: #dff6f5;
+}
+
+.room-form-preview {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 220px;
+  gap: 16px;
+  align-items: center;
+  margin: 4px 0 20px;
+  padding: 14px;
+  border: 1px solid #dfe9e7;
+  border-radius: 14px;
+  background: linear-gradient(135deg, #f5fbf9, #eef7f5);
+}
+
+.room-form-preview-copy { display: grid; gap: 5px; }
+.room-form-preview-copy span { color: #0b8795; font-size: 10px; font-weight: 800; letter-spacing: .12em; }
+.room-form-preview-copy strong { color: #153246; font-size: 15px; }
+.room-form-preview-copy small { color: #70848a; line-height: 1.5; }
+
+.admin-room-form-preview {
+  width: 220px;
+  height: 126px;
+  border-radius: 12px;
+}
+
+.room-view-modal-content { display: grid; gap: 16px; }
+.admin-room-viewer { width: 100%; height: 300px; border-radius: 16px; }
+.room-view-modal-meta { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+.room-view-modal-meta div { display: grid; gap: 4px; padding: 10px; border: 1px solid #e4ece9; border-radius: 10px; background: #f8fbfa; }
+.room-view-modal-meta span { color: #7a8e91; font-size: 10px; }
+.room-view-modal-meta strong { color: #153246; font-size: 12px; }
+
+body.dark-mode .room-form-preview { border-color: rgba(190, 224, 224, .15); background: linear-gradient(135deg, #17353e, #132932); }
+body.dark-mode .room-form-preview-copy strong,
+body.dark-mode .room-view-modal-meta strong { color: #edf7f5; }
+body.dark-mode .room-form-preview-copy small,
+body.dark-mode .room-view-modal-meta span { color: #a0b7bd; }
+body.dark-mode .room-view-modal-meta div { border-color: rgba(190, 224, 224, .13); background: #152a33; }
+
+@media (max-width: 760px) {
+  .room-form-preview { grid-template-columns: 1fr; }
+  .admin-room-form-preview { width: 100%; height: 160px; }
+  .room-view-modal-meta { grid-template-columns: repeat(2, 1fr); }
+}
+

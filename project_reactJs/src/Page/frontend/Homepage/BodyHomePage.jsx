@@ -1,58 +1,42 @@
 import "./bodyHome.css";
+import { useLanguage } from "../../i18n/LanguageContext";
+
+const reasons = [
+  ["Free cancellation until 2 days of arrival.", "Life happens. Cancel up until two days before your arrival at no charge. Any cancellation after this - Full charge - full stay."],
+  ["No deposit required.", "We trust you. Book your room without paying anything upfront."],
+  ["A real person to talk to.", "Have a question? Email us!"],
+  ["You support us directly.", "Every booking through a third-party platform costs us a significant commission fee. When you book direct, more of your money stays with our team, our drivers, and our community."],
+  ["The best price.", "If you ever find us cheaper somewhere else, just contact us and we will match it."],
+];
+
 const BodyHomePage = () => {
+  const { t } = useLanguage();
+
   return (
-    <div className="bg-white p-10 font-sans">
-      <div className="container mx-auto flex flex-col items-center gap-10 md:flex-row md:items-start md:justify-center body-homepage">
-        {/* Left Column - Text Content */}
-        <div className="w-full text-zinc-900 md:w-1/2 text-controller">
-          {/* Main Heading in a stylish script/hand-drawn font */}
-          <h1 className="mb-6 font-serif text-5xl font-medium" style={{ fontFamily: "'Permanent Marker', cursive" }}>
-            Why Book Direct?
-          </h1>
-          
-          <div className="space-y-6 text-base leading-relaxed">
-            <p>
-              When you book directly with Babel, you get the best of everything — and none of the hassle.
-            </p>
-            
-            <p>
-              <strong>Free cancellation until 2 days of arrival.</strong>
-              Life happens. Cancel up until two days before your arrival at no charge. Any cancellation after this - Full charge - full stay.
-            </p>
-            
-            <p>
-              <strong>No deposit required.</strong>
-              We trust you. Book your room without paying anything upfront.
-            </p>
-            
-            <p>
-              <strong>A real person to talk to.</strong>
-              Have a question? Email us!
-            </p>
-            
-            <p>
-              <strong>You support us directly.</strong>
-              Every booking through a third-party platform costs us a significant commission fee. When you book direct, more of your money stays with our team, our drivers, and our community.
-            </p>
-            
-            <p>
-              <strong>The best price.</strong>
-              If you ever find us cheaper somewhere else, just contact us and we will match it.
-            </p>
+    <section className="home-direct-section">
+      <div className="home-section-shell home-direct-layout">
+        <div className="home-direct-copy">
+          <span className="home-eyebrow">{t("Why Book Direct?")}</span>
+          <h2>{t("When you book directly with Babel, you get the best of everything — and none of the hassle.")}</h2>
+          <div className="home-reasons">
+            {reasons.map(([title, description]) => (
+              <article className="home-reason" key={title}>
+                <strong>{t(title)}</strong>
+                <p>{t(description)}</p>
+              </article>
+            ))}
           </div>
         </div>
-        
-        {/* Right Column - Image Stack */}
-        <div className="relative w-full md:w-1/2 cover-image">
-          {/* Main Photo - Staff Member Back View */}
-          <img 
-            src="../../../.././public/imageCover/cover.webp" 
-            alt="Babel staff member wearing a branded green shirt with a lotus logo" 
-            className="w-full h-auto rounded-lg shadow-xl"
-          />
+
+        <div className="home-direct-media">
+          <img src="/imageCover/cover.webp" alt="Babel hotel room" />
+          <div className="home-media-caption">
+            <span>01</span>
+            <p>{t("A calm stay, booked directly with the people who care for it.")}</p>
+          </div>
         </div>
       </div>
-    </div>
+    </section>
   );
 };
 

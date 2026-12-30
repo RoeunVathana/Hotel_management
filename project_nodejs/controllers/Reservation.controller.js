@@ -3,10 +3,16 @@ const {
   ReservationDetail,
   Room,
   RoomType,
+  ServiceOrder,
+  Service,
+  Payment,
+  CheckIn,
+  CheckOut,
   sequelize,
 } = require("../models");
 const { logError } = require("../middlewares/logError");
 const { Op } = require("sequelize");
+const { findRoomConflict, getDateRangeError, normalizeRoomIds } = require("../util/reservationAvailability");
 
 // Helper function that handles response directly
 function requireCheck(
@@ -66,6 +72,22 @@ function requireCheck(
   return true;
 }
 
+const roomStatusForReservation = (status) => {
+  const normalizedStatus = String(status || "").toLowerCase();
+  if (["cancelled", "checked out", "completed"].includes(normalizedStatus)) return "Available";
+  if (["checked in", "in house"].includes(normalizedStatus)) return "Occupied";
+  return "Reserved";
+};
+
+const syncRoomStatuses = async (roomIds, status, transaction) => {
+  const normalizedRoomIds = [...new Set((roomIds || []).map(Number).filter((id) => Number.isInteger(id) && id > 0))];
+  if (!normalizedRoomIds.length) return;
+  await Room.update(
+    { status: roomStatusForReservation(status) },
+    { where: { id: normalizedRoomIds }, transaction },
+  );
+};
+
 const getReservation = async (req, res) => {
   try {
     const { check_in, check_out } = req.query;
@@ -97,6 +119,23 @@ const getReservation = async (req, res) => {
             },
           ],
         },
+        {
+          model: ServiceOrder,
+          as: "service_orders",
+          include: [{ model: Service, as: "service" }],
+        },
+        {
+          model: Payment,
+          as: "payments",
+        },
+        {
+          model: CheckIn,
+          as: "check_in",
+        },
+        {
+          model: CheckOut,
+          as: "check_out",
+        },
       ],
     });
 
@@ -122,7 +161,9 @@ const createReservation = async (req, res) => {
       status,
       reservation_details,
       email,
+      phone_guest,
       guest_name,
+      note,
     } = req.body;
 
     // Call check: If validation fails, rollback transaction and stop execution
@@ -142,6 +183,37 @@ const createReservation = async (req, res) => {
       return; // Stop execution since response was sent inside requireCheck
     }
 
+    const dateError = getDateRangeError(check_in_date, check_out_date);
+    if (dateError) {
+      await t.rollback();
+      return res.status(400).json({ success: false, message: dateError });
+    }
+
+    const availability = await findRoomConflict({
+      Reservation,
+      ReservationDetail,
+      Room,
+      roomIds: normalizeRoomIds(reservation_details),
+      checkInDate: check_in_date,
+      checkOutDate: check_out_date,
+      status,
+      transaction: t,
+    });
+
+    if (availability.error) {
+      await t.rollback();
+      return res.status(400).json({ success: false, message: availability.error });
+    }
+
+    if (availability.conflict) {
+      const conflictRoom = availability.conflict.reservation_details?.[0];
+      await t.rollback();
+      return res.status(409).json({
+        success: false,
+        message: `Room ${conflictRoom?.room_number || conflictRoom?.room_id || "selected"} is already booked for the selected dates`,
+      });
+    }
+
     const reservation = await Reservation.create(
       {
         customer_id: customer_id || null,
@@ -151,7 +223,9 @@ const createReservation = async (req, res) => {
         total_guest,
         status,
         email,
+        phone_guest,
         guest_name,
+        note,
       },
       { transaction: t },
     );
@@ -168,6 +242,8 @@ const createReservation = async (req, res) => {
     await ReservationDetail.bulkCreate(reservationDetails, {
       transaction: t,
     });
+
+    await syncRoomStatuses(normalizeRoomIds(reservation_details), status, t);
 
     await t.commit();
 
@@ -207,7 +283,9 @@ const updateReservation = async (req, res) => {
       status,
       reservation_details,
       email,
+      phone_guest,
       guest_name,
+      note,
     } = req.body;
 
     const isValid = requireCheck(
@@ -226,12 +304,47 @@ const updateReservation = async (req, res) => {
       return; // Stop execution
     }
 
-    const checkById = await Reservation.findByPk(id);
+    const checkById = await Reservation.findByPk(id, {
+      transaction: t,
+      lock: t.LOCK.UPDATE,
+    });
     if (!checkById) {
       await t.rollback();
       return res.status(404).json({
         success: false,
         message: "Reservation not found",
+      });
+    }
+
+    const dateError = getDateRangeError(check_in_date, check_out_date);
+    if (dateError) {
+      await t.rollback();
+      return res.status(400).json({ success: false, message: dateError });
+    }
+
+    const availability = await findRoomConflict({
+      Reservation,
+      ReservationDetail,
+      Room,
+      roomIds: normalizeRoomIds(reservation_details),
+      checkInDate: check_in_date,
+      checkOutDate: check_out_date,
+      status,
+      excludeReservationId: id,
+      transaction: t,
+    });
+
+    if (availability.error) {
+      await t.rollback();
+      return res.status(400).json({ success: false, message: availability.error });
+    }
+
+    if (availability.conflict) {
+      const conflictRoom = availability.conflict.reservation_details?.[0];
+      await t.rollback();
+      return res.status(409).json({
+        success: false,
+        message: `Room ${conflictRoom?.room_number || conflictRoom?.room_id || "selected"} is already booked for the selected dates`,
       });
     }
 
@@ -244,7 +357,9 @@ const updateReservation = async (req, res) => {
         total_guest,
         status,
         email,
+        phone_guest,
         guest_name,
+        note,
       },
       { transaction: t },
     );
@@ -267,6 +382,8 @@ const updateReservation = async (req, res) => {
     await ReservationDetail.bulkCreate(reservationDetails, {
       transaction: t,
     });
+
+    await syncRoomStatuses(normalizeRoomIds(reservation_details), status, t);
 
     await t.commit();
 
@@ -320,23 +437,68 @@ const deleteReservation = async (req, res) => {
 
 
 const updateReservationByStatus = async (req, res) => {
+  const t = await sequelize.transaction();
   try {
     const { id } = req.params;
     const { status } = req.body;
-    const checkById = await Reservation.findByPk(id);
+    if (!status) {
+      await t.rollback();
+      return res.status(400).json({ success: false, message: "Reservation status is required" });
+    }
+
+    const checkById = await Reservation.findByPk(id, {
+      transaction: t,
+      lock: t.LOCK.UPDATE,
+      include: [{
+        model: ReservationDetail,
+        as: "reservation_details",
+        attributes: ["room_id", "room_number"],
+      }],
+    });
     if (!checkById) {
+      await t.rollback();
       return res.status(404).json({
         success: false,
         message: "Reservation not found",
       });
     }
-    await checkById.update({ status });
+
+    const availability = await findRoomConflict({
+      Reservation,
+      ReservationDetail,
+      Room,
+      roomIds: normalizeRoomIds(checkById.reservation_details),
+      checkInDate: checkById.check_in_date,
+      checkOutDate: checkById.check_out_date,
+      status,
+      excludeReservationId: id,
+      transaction: t,
+    });
+
+    if (availability.error) {
+      await t.rollback();
+      return res.status(400).json({ success: false, message: availability.error });
+    }
+
+    if (availability.conflict) {
+      const conflictRoom = availability.conflict.reservation_details?.[0];
+      await t.rollback();
+      return res.status(409).json({
+        success: false,
+        message: `Room ${conflictRoom?.room_number || conflictRoom?.room_id || "selected"} is already booked for the selected dates`,
+      });
+    }
+
+    await checkById.update({ status }, { transaction: t });
+    await syncRoomStatuses(normalizeRoomIds(checkById.reservation_details), status, t);
+    await t.commit();
     return res.status(200).json({
       success: true,
       message: "Reservation updated successfully",
       data: checkById,
     });
   } catch (error) {
+    if (!t.finished) await t.rollback();
     return logError("updateReservationByStatus", error, res);
   }
 }

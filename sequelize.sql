@@ -50,4 +50,4 @@ npx sequelize-cli model:generate --name Payment --attributes reservation_id:inte
 npx sequelize-cli model:generate --name Service --attributes service_name:string,price:decimal,description:text
 
 # SERVICE ORDERS
-npx sequelize-cli model:generate --name ServiceOrder --attributes reservation_id:integer,service_id:integer,quantity:integer,total:decimal,order_date:date
+npx sequelize-cli model:generate --name ServiceOrder --attributes reservation_id:integer,service_id:integer,quantity:integer,total:decimal,order_date:date,status:string

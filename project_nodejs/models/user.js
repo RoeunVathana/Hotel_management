@@ -48,6 +48,34 @@ module.exports = (sequelize, DataTypes) => {
         type: DataTypes.STRING,
         allowNull: false,
       },
+
+      status: {
+        type: DataTypes.STRING(24),
+        allowNull: false,
+        defaultValue: "ACTIVE",
+      },
+
+      failed_login_attempts: {
+        type: DataTypes.INTEGER,
+        allowNull: false,
+        defaultValue: 0,
+      },
+
+      locked_until: {
+        type: DataTypes.DATE,
+        allowNull: true,
+      },
+
+      last_login_at: {
+        type: DataTypes.DATE,
+        allowNull: true,
+      },
+
+      token_version: {
+        type: DataTypes.INTEGER,
+        allowNull: false,
+        defaultValue: 0,
+      },
     },
     {
       sequelize,

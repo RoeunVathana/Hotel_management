@@ -20,9 +20,11 @@ const CheckIn = () => {
     }
   };
 
+  /* eslint-disable react-hooks/set-state-in-effect */
   useEffect(() => {
     fetchCheckIn();
   }, []);
+  /* eslint-enable react-hooks/set-state-in-effect */
 
   // Filter data safely
   const filteredData = data.filter((item) => {

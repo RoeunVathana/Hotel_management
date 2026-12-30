@@ -8,25 +8,22 @@ import { QRCodeSVG } from "qrcode.react";
 const KHR_EXCHANGE_RATE = 4100;
 const INITIAL_EXPIRATION_SECONDS = 5 * 60;
 
-const createPaidReservation = async ({ reservationDraft, room, amount, paymentMethod }) => {
-  const response = await Request("/api/reservation", "POST", reservationDraft);
-  const reservation = response.data?.reservation || response.data;
-
-  if (!reservation?.id) {
-    throw new Error("Reservation could not be created after payment.");
-  }
-
-  await Request(`/api/room/status/${room.id}`, "PUT", {
-    status: "Occupied",
-  });
-
-  await Request("/api/payment", "POST", {
-    reservation_id: reservation.id,
+const createPaidReservation = async ({ reservationDraft, amount, paymentMethod, paymentStatus = "COMPLETED", transactionId }) => {
+  const response = await Request("/api/payment/complete", "POST", {
+    reservation: {
+      ...reservationDraft,
+      status: reservationDraft.status || "Confirmed",
+    },
     amount,
     payment_method: paymentMethod,
-    payment_date: new Date().toISOString(),
-    status: "COMPLETED",
+    payment_status: paymentStatus,
+    transaction_id: transactionId,
   });
+  const reservation = response.data?.reservation;
+
+  if (!reservation?.id) {
+    throw new Error("Reservation could not be completed after payment.");
+  }
 
   return reservation;
 };
@@ -39,6 +36,7 @@ const Payment = () => {
   const [paymentError, setPaymentError] = useState("");
   const [qrVerified, setQrVerified] = useState(false);
   const [isGeneratingQr, setIsGeneratingQr] = useState(true);
+  const [isSubmittingPayment, setIsSubmittingPayment] = useState(false);
   const [expiresIn, setExpiresIn] = useState(0);
 
   // Form states for Card and Cash options
@@ -68,6 +66,7 @@ const Payment = () => {
   const room = location.state?.room;
   const amount = Number(location.state?.amount || 0);
   const amountKHR = amount * KHR_EXCHANGE_RATE;
+  const missingPaymentContext = !reservationDraft || !room?.id || !amount;
 
   const handleCloseModal = () => {
     navigate("/");
@@ -109,15 +108,12 @@ const Payment = () => {
     let isMounted = true;
 
     const loadPayment = async () => {
-      if (!reservationDraft || !room?.id || !amount) {
+      if (missingPaymentContext) {
         if (isMounted) {
           setIsGeneratingQr(false);
           setPaymentStatus("error");
+          setPaymentError("Choose a reservation payment action to open the payment workspace.");
         }
-        alertError({
-          title: "Payment Error",
-          text: "Booking payment details are missing.",
-        });
         return;
       }
 
@@ -165,7 +161,7 @@ const Payment = () => {
     return () => {
       isMounted = false;
     };
-  }, [amount, reservationDraft, room?.id]);
+  }, [amount, missingPaymentContext, reservationDraft, room?.id]);
 
   // --- 2. EXPIRATION TIMER ---
   useEffect(() => {
@@ -222,9 +218,9 @@ const Payment = () => {
 
           await createPaidReservation({
             reservationDraft,
-            room,
             amount,
             paymentMethod: "KHQR",
+            transactionId: `KHQR-${dataPayment.md5}`,
           });
 
           if (isActive) {
@@ -238,7 +234,7 @@ const Payment = () => {
 
             // 3. Immediately redirect / close modal page
             setTimeout(() => {
-              navigate("/branches");
+              navigate("/reservations");
             }, 1000);
           }
         }
@@ -255,7 +251,11 @@ const Payment = () => {
           setPaymentStatus("error");
           setPaymentError(message);
         }
-        paymentFinalizingRef.current = paymentConfirmedRef.current;
+        // A confirmed KHQR payment may still need a retry if the reservation
+        // transaction failed. The completion endpoint is idempotent, so keep
+        // polling instead of leaving the guest stuck on a paid QR screen.
+        paymentFinalizingRef.current = false;
+        paymentConfirmedRef.current = false;
       } finally {
         isChecking = false;
       }
@@ -284,14 +284,16 @@ const Payment = () => {
 
   const handleCardPayment = async (e) => {
     e.preventDefault();
+    if (isSubmittingPayment) return;
     if (!cardDetails.name || !cardDetails.number || !cardDetails.expiry || !cardDetails.cvv) {
       alertError({ title: "Incomplete Details", text: "Please fill in all card details." });
       return;
     }
 
+    setIsSubmittingPayment(true);
+    setPaymentStatus("checking");
     try {
       const paymentResponse = await Request("/api/payment/card", "POST", {
-        reservation_data: reservationDraft,
         amount,
         card_details: cardDetails,
       });
@@ -299,23 +301,34 @@ const Payment = () => {
       if (paymentResponse.success) {
         await createPaidReservation({
           reservationDraft,
-          room,
           amount,
           paymentMethod: "CARD",
+          transactionId: paymentResponse.data?.transaction_id,
         });
+        setPaymentStatus("completed");
         alertSuccess({ title: "Payment Successful", text: "Paid via Card successfully." });
-        navigate("/branches");
+        navigate("/reservations");
       }
     } catch (error) {
+      setPaymentStatus("error");
       alertError({ title: "Card Error", text: error?.response?.data?.message || "Card payment failed" });
+    } finally {
+      setIsSubmittingPayment(false);
     }
   };
 
   const handleCashPayment = async (e) => {
     e.preventDefault();
+    if (isSubmittingPayment) return;
+    if (!cashDetails.recipientName || !cashDetails.phone) {
+      alertError({ title: "Incomplete Details", text: "Enter the guest name and phone number for cash collection." });
+      return;
+    }
+
+    setIsSubmittingPayment(true);
+    setPaymentStatus("checking");
     try {
       const paymentResponse = await Request("/api/payment/cash", "POST", {
-        reservation_data: reservationDraft,
         amount,
         change_option: changeOption,
         details: cashDetails,
@@ -324,20 +337,44 @@ const Payment = () => {
       if (paymentResponse.success) {
         await createPaidReservation({
           reservationDraft,
-          room,
           amount,
           paymentMethod: "CASH",
+          paymentStatus: "PENDING",
+          transactionId: paymentResponse.data?.transaction_id,
         });
-        alertSuccess({ title: "Order Confirmed", text: "Cash on delivery details saved." });
-        navigate("/branches");
+        setPaymentStatus("completed");
+        alertSuccess({ title: "Reservation Confirmed", text: "The reservation is saved. Collect cash at arrival." });
+        navigate("/reservations");
       }
     } catch (error) {
+      setPaymentStatus("error");
       alertError({ title: "Error", text: error?.response?.data?.message || "Cash confirmation failed" });
+    } finally {
+      setIsSubmittingPayment(false);
     }
   };
 
   const formattedExpiry = `${String(Math.floor(expiresIn / 60)).padStart(2, "0")}:${String(expiresIn % 60).padStart(2, "0")}`;
   const qrExpired = expiresIn === 0;
+
+  if (missingPaymentContext) {
+    return (
+      <div className="payment-page payment-empty-state">
+        <div className="payment-empty-card">
+          <span className="payment-empty-icon">💳</span>
+          <span className="payment-empty-kicker">Hotel payments</span>
+          <h1>Select a reservation to collect payment</h1>
+          <p>
+            Open a reservation and choose its Payment action to load the guest folio,
+            amount, and supported payment methods.
+          </p>
+          <button type="button" className="payment-empty-button" onClick={() => navigate("/reservations")}>
+            Open reservations
+          </button>
+        </div>
+      </div>
+    );
+  }
 
   return (
     <div className="payment-page">
@@ -627,8 +664,8 @@ const Payment = () => {
                     />
                   </div>
 
-                  <button type="submit" className="card-submit-btn">
-                    🔒 Pay ${amount.toFixed(2)} with Visa
+                  <button type="submit" className="card-submit-btn" disabled={isSubmittingPayment}>
+                    {isSubmittingPayment ? "Processing payment..." : `🔒 Pay $${amount.toFixed(2)} with card`}
                   </button>
                 </form>
               </div>
@@ -740,8 +777,8 @@ const Payment = () => {
                     </p>
                   </div>
 
-                  <button type="submit" className="cash-submit-btn">
-                    💎 Confirm Order with Cash on Hand (${amount.toFixed(2)})
+                  <button type="submit" className="cash-submit-btn" disabled={isSubmittingPayment}>
+                    {isSubmittingPayment ? "Saving reservation..." : `💎 Confirm cash payment ($${amount.toFixed(2)})`}
                   </button>
                 </form>
               </div>

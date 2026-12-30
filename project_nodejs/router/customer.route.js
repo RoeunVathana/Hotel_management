@@ -44,11 +44,12 @@ const userValidation2 = [
 ]
 
 const customerRoute = (app) =>{
-    app.get("/api/customer",getAllCustomers);
+    const authenticated = validate_token();
+    app.get("/api/customer", authenticated, getAllCustomers);
     app.post("/api/customer", uploadAny, userValidation, validateCheck, registerCustomer);
     app.post("/api/customer/login", userValidation2, validateCheck, LoginCustomer);
-    app.put("/api/customer/:id",updateCustomer);
-    app.delete("/api/customer/:id",deleteCustomer);
+    app.put("/api/customer/:id", authenticated, updateCustomer);
+    app.delete("/api/customer/:id", authenticated, deleteCustomer);
 }
 
 module.exports = customerRoute

@@ -161,6 +161,7 @@ const Register = () => {
                   value={formData.password}
                   onChange={handleChange}
                   placeholder="Enter password"
+                minLength={8}
                   required
                 />
 

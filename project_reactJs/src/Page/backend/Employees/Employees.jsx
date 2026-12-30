@@ -282,7 +282,7 @@ const Employees = () => {
       {/* =====================================================
           ADD BUTTON
       ===================================================== */}
-      <div className="d-flex justify-content-end align-items-center mb-3">
+      <div className="crud-toolbar-actions">
         <Space>
           <Button
             type="primary"

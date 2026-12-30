@@ -1,90 +1,48 @@
+import { useState } from "react";
 import { NavLink } from "react-router-dom";
+import { Building2, Menu, X } from "lucide-react";
 import "./navbar.css";
+import LanguageSwitcher from "../../i18n/LanguageSwitcher";
+import { useLanguage } from "../../i18n/LanguageContext";
 
 const Navbar = () => {
-  return (
-    <div className="fixed-container">
-      <nav className="navbar navbar-expand-xl navbar-light bg-white shadow-sm fixed-top">
-        <div className="container">
+  const { t } = useLanguage();
+  const [menuOpen, setMenuOpen] = useState(false);
+  const closeMenu = () => setMenuOpen(false);
 
-          {/* Logo */}
-          <NavLink className="navbar-brand logo" to="/index">
-            BABEL SIEM REAP
+  return (
+    <header className="public-navbar-shell">
+      <nav className="public-navbar" aria-label="Main navigation">
+        <div className="public-navbar-inner">
+          <NavLink className="public-brand" to="/index" onClick={closeMenu}>
+            <span className="public-brand-mark"><Building2 size={17} /></span>
+            <span><strong>BABEL</strong><small>SIEM REAP</small></span>
           </NavLink>
 
-          {/* Toggle */}
-          <button
-            className="navbar-toggler"
-            type="button"
-            data-bs-toggle="collapse"
-            data-bs-target="#navbarNav"
-          >
-            <span className="navbar-toggler-icon"></span>
-          </button>
-
-          {/* Menu */}
-          <div className="collapse navbar-collapse" id="navbarNav">
-            <ul className="navbar-nav mx-auto text-center">
-
-              <li className="nav-item">
-                <NavLink className="nav-link" to="/boutique">
-                  Boutique
-                </NavLink>
-              </li>
-
-              <li className="nav-item">
-                <NavLink className="nav-link" to="/index">
-                  Guesthouse
-                </NavLink>
-              </li>
-
-              <li className="nav-item">
-                <NavLink className="nav-link" to="/experiences">
-                  Experiences
-                </NavLink>
-              </li>
-
-              <li className="nav-item">
-                <NavLink className="nav-link" to="/about">
-                  About<span style={{marginLeft: "5px"}}>Us</span>
-                </NavLink>
-              </li>
-
-              <li className="nav-item">
-                <NavLink className="nav-link" to="/environment">
-                  Environmental
-                </NavLink>
-              </li>
-
-              <li className="nav-item">
-                <NavLink className="nav-link" to="/blog">
-                  Blog
-                </NavLink>
-              </li>
-
-              <li className="nav-item">
-                <NavLink className="nav-link" to="/press">
-                  Press
-                </NavLink>
-              </li>
-
-              <li className="nav-item">
-                <NavLink className="nav-link" to="/faq">
-                  FAQ
-                </NavLink>
-              </li>
-
+          <div className={`public-nav-menu${menuOpen ? " is-open" : ""}`}>
+            <ul className="public-nav-list">
+              <li><NavLink className="public-nav-link" to="/rooms" onClick={closeMenu}>{t("Rooms")}</NavLink></li>
+              <li><NavLink className="public-nav-link" to="/services" onClick={closeMenu}>{t("Services")}</NavLink></li>
+              <li><NavLink className="public-nav-link" to="/about" onClick={closeMenu}>{t("About Us")}</NavLink></li>
             </ul>
+            <NavLink className="public-book-button" to="/booking" onClick={closeMenu}>{t("Book Now")}</NavLink>
+          </div>
 
-            <div className="d-flex justify-content-center mt-3 mt-xl-0">
-              <NavLink className="btn book-btn" to="/booking">
-                Book Now
-              </NavLink>
-            </div>
+          <div className="public-nav-tools">
+            <div className="public-nav-language"><LanguageSwitcher /></div>
+            <button
+              className="public-nav-toggle"
+              type="button"
+              aria-label={menuOpen ? "Close menu" : "Open menu"}
+              aria-expanded={menuOpen}
+              onClick={() => setMenuOpen((current) => !current)}
+            >
+              {menuOpen ? <X size={20} /> : <Menu size={20} />}
+            </button>
           </div>
         </div>
       </nav>
-    </div>
+    </header>
   );
 };
 

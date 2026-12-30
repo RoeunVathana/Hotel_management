@@ -44,7 +44,8 @@ const Request = async (path = "", method = "GET", data = {}) => {
   } catch (error) {
     console.error("Request Error:", error);
 
-    if (error?.response?.status === 401) {
+    const inactiveAccount = error?.response?.status === 403 && /inactive|authentication required/i.test(error?.response?.data?.message || "");
+    if (error?.response?.status === 401 || inactiveAccount) {
       removeStoreUser();
       window.location.href = "/login";
       throw new Error("Unauthorized. Please login again.", { cause: error });

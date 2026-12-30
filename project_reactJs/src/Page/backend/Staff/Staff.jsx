@@ -162,7 +162,7 @@ const Staff = () => {
     <div className="dashboard">
       <LightMode title="Staff" />
 
-      <div className="d-flex justify-content-end align-items-center mb-3">
+      <div className="crud-toolbar-actions">
         <Space>
           <Button type="primary" onClick={handleAddNew}>
             + Add New Staff

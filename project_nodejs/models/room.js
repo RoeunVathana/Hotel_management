@@ -15,6 +15,16 @@ module.exports = (sequelize, DataTypes) => {
         as: 'room_type'
       });
 
+      Room.belongsTo(models.Branch, {
+        foreignKey: 'branch_id',
+        as: 'branch'
+      });
+
+      Room.belongsTo(models.Floor, {
+        foreignKey: 'floor_id',
+        as: 'floor_record'
+      });
+
       Room.hasMany(models.ReservationDetail, {
         foreignKey: 'room_id',
         as: 'reservation_details'
@@ -38,8 +48,12 @@ module.exports = (sequelize, DataTypes) => {
   Room.init({
     room_number: DataTypes.STRING,
     room_type_id: DataTypes.INTEGER,
+    branch_id: DataTypes.INTEGER,
+    floor_id: DataTypes.INTEGER,
     floor: DataTypes.INTEGER,
     status: DataTypes.STRING,
+    operational_status: DataTypes.STRING,
+    housekeeping_status: DataTypes.STRING,
     description: DataTypes.TEXT,
     // room_code: DataTypes.STRING
   }, {

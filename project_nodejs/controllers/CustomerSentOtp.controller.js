@@ -3,11 +3,13 @@ const { Op } = require("sequelize");
 const { logError } = require("../middlewares/logError");
 const nodemailer = require("nodemailer");
 const bcrypt = require("bcrypt");
+const crypto = require("crypto");
 
 // Store OTP temporarily (in production, use Redis or database)
 const otpStore = new Map();
 const OTP_EXPIRE_MS = 5 * 60 * 1000;
 const VERIFIED_EXPIRE_MS = 10 * 60 * 1000;
+const OTP_COOLDOWN_MS = 60 * 1000;
 
 const sendOTP = async (req, res) => {
   try {
@@ -19,31 +21,35 @@ const sendOTP = async (req, res) => {
       });
     }
 
-    const uesr = await Customer.findOne({
+    const user = await Customer.findOne({
       where: {
         email: email,
       },
     });
 
-    if (!uesr) {
-      return res.status(404).json({
-        success: false,
-        message: " Customer not found",
-      });
+    if (!user) return res.json({ success: true, message: "If the account exists, an OTP will be sent" });
+
+    const previousOtp = otpStore.get(email);
+    if (previousOtp?.sentAt && Date.now() - previousOtp.sentAt < OTP_COOLDOWN_MS) {
+      return res.status(429).json({ success: false, message: "Please wait before requesting another OTP" });
     }
 
-    const otp = Math.floor(100000 + Math.random() * 900000);
+    if (!process.env.EMAIL_USER || !process.env.SEND_PASS) {
+      return res.status(503).json({ success: false, message: "Password reset email is not configured" });
+    }
+
+    const otp = crypto.randomInt(100000, 1000000);
 
     const transporter = nodemailer.createTransport({
       service: "gmail",
       auth: {
-        user:  process.env.EMAIL_USER || "Vothanarern@gmail.com",
-        pass:  process.env.SEND_PASS || "ezhr tkbv meqp iige", // Use environment variable for security
+        user: process.env.EMAIL_USER,
+        pass: process.env.SEND_PASS,
       },
     });
 
     const mailOptions = {
-      from:  process.env.EMAIL_USER || "Vothanarern@gmail.com",
+      from: process.env.EMAIL_USER,
       to: email,
       subject: "OTP Verification",
       text: `Your OTP is: ${otp}`,
@@ -53,6 +59,7 @@ const sendOTP = async (req, res) => {
 
     otpStore.set(email, {
       otp: otp.toString(),
+      sentAt: Date.now(),
       otpExpireAt: Date.now() + OTP_EXPIRE_MS,
       verified: false,
       verifiedExpireAt: null,
@@ -61,7 +68,6 @@ const sendOTP = async (req, res) => {
     res.json({
       success: true,
       message: "OTP sent successfully",
-      otp: otp,
     });
   } catch (error) {
     logError("sendOTP", error, res);
@@ -134,6 +140,9 @@ const resetPassword = async (req, res) => {
         success: false,
         message: "email and newPassword are required",
       });
+    }
+    if (String(newPassword).length < 8) {
+      return res.status(400).json({ success: false, message: "Password must be at least 8 characters long" });
     }
 
     const user = await Customer.findOne({ where: { email: email } });

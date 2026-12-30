@@ -1,0 +1,296 @@
+.service-page {
+  color: #1f2a37;
+}
+
+.service-toolbar,
+.service-list-header,
+.service-form-actions,
+.service-form-row,
+.service-tabs,
+.service-actions {
+  display: flex;
+  align-items: center;
+}
+
+.service-toolbar {
+  justify-content: space-between;
+  gap: 24px;
+  margin: 20px 0;
+}
+
+.service-toolbar h2,
+.service-toolbar p,
+.service-list-header h3,
+.service-list-header p,
+.service-form-card h3 {
+  margin: 0;
+}
+
+.service-toolbar p,
+.service-list-header p {
+  color: #718096;
+  margin-top: 6px;
+  font-size: 13px;
+}
+
+.service-tabs {
+  gap: 8px;
+  background: #eef4f8;
+  padding: 5px;
+  border-radius: 10px;
+}
+
+.service-tabs button,
+.service-form-actions button,
+.service-actions button {
+  border: 1px solid #dbe4ea;
+  border-radius: 7px;
+  background: #fff;
+  padding: 9px 13px;
+  cursor: pointer;
+}
+
+.service-tabs button.active,
+.primary-action {
+  background: #087ea4 !important;
+  color: #fff;
+  border-color: #087ea4 !important;
+}
+
+.service-summary {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+  margin-bottom: 18px;
+}
+
+.service-summary > div,
+.service-form-card,
+.service-list-card {
+  background: #fff;
+  border: 1px solid #e5edf2;
+  border-radius: 12px;
+  box-shadow: 0 5px 18px rgba(29, 67, 89, 0.06);
+}
+
+.service-summary > div {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 15px 18px;
+}
+
+.service-summary span {
+  color: #718096;
+  font-size: 12px;
+}
+
+.service-summary strong {
+  font-size: 23px;
+}
+
+.service-content-grid {
+  display: grid;
+  grid-template-columns: 290px minmax(0, 1fr);
+  gap: 18px;
+}
+
+.service-form-card,
+.service-list-card {
+  padding: 18px;
+}
+
+.service-form-card h3 {
+  margin-bottom: 18px;
+}
+
+.service-form-card form {
+  display: grid;
+  gap: 14px;
+}
+
+.service-form-card label {
+  display: grid;
+  gap: 6px;
+  color: #4a5568;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.service-form-card input,
+.service-form-card textarea,
+.service-form-card select,
+.service-list-header input {
+  width: 100%;
+  border: 1px solid #dbe4ea;
+  border-radius: 7px;
+  padding: 9px 10px;
+  box-sizing: border-box;
+  font: inherit;
+  color: #1f2a37;
+  background: #fff;
+}
+
+.service-form-row {
+  gap: 10px;
+}
+
+.service-form-row label {
+  flex: 1;
+}
+
+.service-form-actions {
+  gap: 8px;
+  margin-top: 3px;
+}
+
+.service-form-actions button {
+  flex: 1;
+}
+
+.service-list-header {
+  justify-content: space-between;
+  gap: 14px;
+  margin-bottom: 16px;
+}
+
+.service-list-header input {
+  max-width: 190px;
+}
+
+.service-table-wrap {
+  overflow-x: auto;
+}
+
+.service-table {
+  width: 100%;
+  min-width: 680px;
+  border-collapse: collapse;
+}
+
+.service-table th,
+.service-table td {
+  padding: 12px 10px;
+  text-align: left;
+  border-bottom: 1px solid #edf2f5;
+  vertical-align: middle;
+  font-size: 13px;
+}
+
+.service-table th {
+  color: #718096;
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: .04em;
+}
+
+.service-table small {
+  display: block;
+  margin-top: 3px;
+  color: #8b98a7;
+}
+
+.service-actions {
+  gap: 6px;
+}
+
+.service-actions button {
+  padding: 6px 9px;
+  font-size: 12px;
+}
+
+.service-actions .danger-action {
+  color: #b42318;
+}
+
+.order-status {
+  display: inline-block;
+  border-radius: 999px;
+  padding: 5px 9px;
+  background: #eef4f8;
+  color: #486274;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.order-status.completed { background: #e3f7ec; color: #087443; }
+.order-status.in-progress { background: #fff3d6; color: #8a5a00; }
+.order-status.cancelled { background: #fde8e8; color: #b42318; }
+
+.service-empty {
+  padding: 38px 10px !important;
+  text-align: center !important;
+  color: #8b98a7;
+}
+
+@media (max-width: 1000px) {
+  .service-content-grid { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 720px) {
+  .service-toolbar { align-items: flex-start; flex-direction: column; }
+  .service-tabs { width: 100%; }
+  .service-tabs button { flex: 1; }
+  .service-summary { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .service-list-header { align-items: flex-start; flex-direction: column; }
+  .service-list-header input { max-width: none; }
+}
+
+body.dark-mode .service-page { color: #eef5e9; }
+body.dark-mode .service-tabs { background: rgba(185,214,54,.1); }
+body.dark-mode .service-tabs button,
+body.dark-mode .service-form-actions button,
+body.dark-mode .service-actions button { border-color: rgba(255,255,255,.12); background: #223525; color: #d7e5d3; }
+body.dark-mode .service-summary > div,
+body.dark-mode .service-form-card,
+body.dark-mode .service-list-card { border-color: rgba(255,255,255,.08); background: #1b291d; box-shadow: 0 10px 24px rgba(0,0,0,.18); }
+body.dark-mode .service-toolbar p,
+body.dark-mode .service-list-header p,
+body.dark-mode .service-form-card label,
+body.dark-mode .service-summary span,
+body.dark-mode .service-table th,
+body.dark-mode .service-table small { color: #a7b6a7; }
+body.dark-mode .service-form-card input,
+body.dark-mode .service-form-card textarea,
+body.dark-mode .service-form-card select,
+body.dark-mode .service-list-header input { border-color: rgba(255,255,255,.12); background: #223525; color: #eef5e9; }
+body.dark-mode .service-table th,
+body.dark-mode .service-table td { border-color: rgba(255,255,255,.08); }
+body.dark-mode .order-status { background: rgba(185,214,54,.12); color: #d2e889; }
+
+/* Service workspace refresh */
+.service-page { color: var(--hotel-ink); }
+.service-toolbar { margin: 0 0 22px; padding-bottom: 19px; border-bottom: 1px solid var(--hotel-line); }
+.service-toolbar h2 { color: var(--hotel-ink); font-size: clamp(26px, 3vw, 36px); letter-spacing: -.045em; }
+.service-toolbar p, .service-list-header p, .service-form-card label { color: var(--hotel-muted); }
+.service-tabs { border: 1px solid var(--hotel-line); border-radius: 999px; background: color-mix(in srgb, var(--hotel-card) 78%, #e5f0ed); }
+.service-tabs button, .service-form-actions button, .service-actions button { border-color: var(--hotel-line); border-radius: 9px; background: var(--hotel-card); color: var(--hotel-ink); transition: transform .2s ease, border-color .2s ease, box-shadow .2s ease; }
+.service-tabs button:hover, .service-form-actions button:hover, .service-actions button:hover { border-color: var(--hotel-teal); transform: translateY(-1px); }
+.service-tabs button.active, .primary-action { background: var(--hotel-teal) !important; border-color: var(--hotel-teal) !important; box-shadow: 0 8px 17px rgba(11, 135, 149, .18); }
+.service-summary { gap: 15px; margin-bottom: 22px; }
+.service-summary > div, .service-form-card, .service-list-card { border-color: var(--hotel-line); border-radius: 18px; background: var(--hotel-card); box-shadow: var(--hotel-shadow); }
+.service-summary > div { padding: 18px 20px; }
+.service-summary span { color: var(--hotel-muted); }
+.service-summary strong { color: var(--hotel-ink); font-size: 27px; }
+.service-form-card, .service-list-card { padding: 22px; }
+.service-form-card h3, .service-list-header h3 { color: var(--hotel-ink); font-size: 18px; }
+.service-form-card input, .service-form-card textarea, .service-form-card select, .service-list-header input { border-color: var(--hotel-line); border-radius: 10px; background: var(--hotel-card); color: var(--hotel-ink); }
+.service-table { min-width: 720px; }
+.service-table th { color: var(--hotel-muted); background: color-mix(in srgb, var(--hotel-card) 82%, #eaf4f1); }
+.service-table th, .service-table td { border-color: var(--hotel-line); }
+.service-table td { color: var(--hotel-ink); }
+.order-status { border: 1px solid var(--hotel-line); }
+
+body.dark-mode .service-tabs { border-color: var(--hotel-line); background: rgba(85,195,204,.09); }
+body.dark-mode .service-summary > div,
+body.dark-mode .service-form-card,
+body.dark-mode .service-list-card { border-color: var(--hotel-line); background: var(--hotel-card); box-shadow: var(--hotel-shadow); }
+body.dark-mode .service-form-card input,
+body.dark-mode .service-form-card textarea,
+body.dark-mode .service-form-card select,
+body.dark-mode .service-list-header input,
+body.dark-mode .service-tabs button,
+body.dark-mode .service-form-actions button,
+body.dark-mode .service-actions button { border-color: var(--hotel-line); background: #1a3540; color: var(--hotel-ink); }
+body.dark-mode .service-table th { background: #1a3540; color: var(--hotel-muted); }
+body.dark-mode .service-table th, body.dark-mode .service-table td { border-color: var(--hotel-line); }

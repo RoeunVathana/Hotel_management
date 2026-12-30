@@ -96,9 +96,13 @@ const getAllRoom = async (req, res) => {
 const createRoom = async (req, res) => {
   const t = await sequelize.transaction();
   try {
-    const { room_number, room_type_id, floor, status, description } = req.body;
+    const { room_number, room_type_id, floor, status, operational_status, housekeeping_status, description } = req.body;
 
-    requireCheck(res, room_number, room_type_id, floor, status);
+    const validationResponse = requireCheck(res, room_number, room_type_id, floor, status);
+    if (validationResponse) {
+      await t.rollback();
+      return validationResponse;
+    }
 
     const room = await Room.create(
       {
@@ -106,6 +110,8 @@ const createRoom = async (req, res) => {
         room_type_id,
         floor,
         status,
+        operational_status: operational_status || (['Maintenance', 'Blocked'].includes(status) ? 'OUT_OF_SERVICE' : 'ACTIVE'),
+        housekeeping_status: housekeeping_status || (status === 'Cleaning' ? 'DIRTY' : 'CLEAN'),
         description,
       },
       { transaction: t },
@@ -151,7 +157,19 @@ const updateStatusRoom = async (req, res) => {
       });
     }
 
-    await room.update({ status });
+    const statusFields = { status };
+    if (status === 'Cleaning') {
+      statusFields.housekeeping_status = 'DIRTY';
+    } else if (status === 'Available') {
+      statusFields.housekeeping_status = 'CLEAN';
+    }
+    if (['Maintenance', 'Blocked'].includes(status)) {
+      statusFields.operational_status = 'OUT_OF_SERVICE';
+    } else {
+      statusFields.operational_status = 'ACTIVE';
+    }
+
+    await room.update(statusFields);
 
     return res.status(200).json({
       success: true,
@@ -165,7 +183,7 @@ const updateStatusRoom = async (req, res) => {
 const updateRoom = async (req, res) => {
   try {
     const { id } = req.params;
-    const { room_number, room_type_id, floor, status, description } = req.body;
+    const { room_number, room_type_id, floor, status, operational_status, housekeeping_status, description } = req.body;
     if (!id) {
       return res.status(400).json({
         success: false,
@@ -180,10 +198,11 @@ const updateRoom = async (req, res) => {
       });
     }
 
-    requireCheck(res, room_number, room_type_id, floor, status);
+    const validationResponse = requireCheck(res, room_number, room_type_id, floor, status);
+    if (validationResponse) return validationResponse;
 
     const room = await Room.update(
-      { room_number, room_type_id, floor, status, description },
+      { room_number, room_type_id, floor, status, operational_status, housekeeping_status, description },
       { where: { id } },
     );
 

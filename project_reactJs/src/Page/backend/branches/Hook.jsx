@@ -85,7 +85,7 @@ const Hook = () => {
             check_in_date: checkInDate,
             check_out_date: checkOutDate,
             total_guest: Number(state.total_guest) || 1,
-            status: state.status || "Checked In",
+            status: state.status || "Confirmed",
             reservation_details: [
                 {
                     room_id: room?.id,

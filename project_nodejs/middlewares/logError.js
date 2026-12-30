@@ -1,7 +1,7 @@
 const fs = require("fs/promises");
 const moment = require("moment");
 const { validationResult } = require("express-validator");
-const logError = async (controller,err,res) => {
+const logError = async (controller,err,res,options = {}) => {
     try {
         
 
@@ -18,7 +18,7 @@ const logError = async (controller,err,res) => {
         console.error("Error writing to log file:", error);
     }
 
-    res.status(500).send("Internal Server Error!");
+    if (options.respond !== false && res) res.status(500).send("Internal Server Error!");
 };
 
 const validateCheck = (req, res, next) => {

@@ -26,7 +26,11 @@ module.exports = (sequelize, DataTypes) => {
     service_id: DataTypes.INTEGER,
     quantity: DataTypes.INTEGER,
     total: DataTypes.DECIMAL,
-    order_date: DataTypes.DATE
+    order_date: DataTypes.DATE,
+    status: {
+      type: DataTypes.STRING,
+      defaultValue: 'Requested'
+    }
   }, {
     sequelize,
     modelName: 'ServiceOrder',

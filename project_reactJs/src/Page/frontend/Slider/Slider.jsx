@@ -1,25 +1,27 @@
 import "./slider.css";
-import "./slider.css"
+import { Link } from "react-router-dom";
+import { useLanguage } from "../../i18n/LanguageContext";
 const Slider = () => {
+  const { t } = useLanguage();
   return (
     <section className="hero">
       <div className="overlay"></div>
 
       <div className="hero-content">
-        <h1>BABEL SIME REAP</h1>
+        <span className="hero-kicker">{t("Babel Siem Reap · Sustainable stays")}</span>
+        <h1>BABEL SIEM REAP</h1>
 
         <p>
-          Siem Reap's favourite family-friendly, eco-friendly budget hotel —
-          sustainable practices since 2008.
+          {t("Siem Reap's favourite family-friendly, eco-friendly budget hotel — sustainable practices since 2008.")}
         </p>
 
         <h5>
-          "Explore Angkor as a family, travel as a responsible one."
+          {t("Explore Angkor as a family, travel as a responsible one.")}
         </h5>
 
-        <button className="book-btn">
-          Book Now
-        </button>
+        <Link className="book-btn" to="/booking">
+          {t("Book Now")}
+        </Link>
       </div>
     </section>
   );

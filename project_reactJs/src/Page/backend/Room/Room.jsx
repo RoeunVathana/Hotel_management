@@ -8,6 +8,7 @@ import { BaseUrl } from "../../util/BaseUrl";
 import { alertSuccess, alertError, confirmDelete } from "../../../swertalert/AlertSuccess";
 import { useNavigate } from "react-router-dom";
 import { getStoreUser } from "../../localStorage/userStore";
+import RoomPreview from "../../frontend/Guest/RoomPreview";
 
 const Room = () => {
   const navigate = useNavigate();
@@ -22,6 +23,7 @@ const Room = () => {
   const [editingId, setEditingId] = useState(null);
   const [roomType, setRoomType] = useState([]);
   const [filterStatus, setFilterStatus] = useState("All");
+  const [previewRoom, setPreviewRoom] = useState(null);
 
   const [searchKeyword, setSearchKeyword] = useState("");
   const [itemsPerPage, setItemsPerPage] = useState(3);
@@ -29,6 +31,9 @@ const Room = () => {
   const [loading, setLoading] = useState(false);
 
   const [form] = Form.useForm();
+  const selectedRoomTypeId = Form.useWatch("room_type_id", form);
+  const selectedRoomType = roomType.find((item) => String(item.id) === String(selectedRoomTypeId));
+  const getRoomPreviewImage = (item) => item?.room_type?.image ? `${BaseUrl}${item.room_type.image}` : "/imageCover/cover.webp";
 
   const filteredRooms = useMemo(() => {
     let filtered = data;
@@ -190,7 +195,7 @@ const Room = () => {
     <div className="dashboard">
       <LightMode title="Room" />
 
-      <div className="d-flex justify-content-end align-items-center mb-3">
+      <div className="crud-toolbar-actions">
         <Space>
           <Dropdown menu={{ items, onClick: handleFilterChange }}>
             <Button>
@@ -201,7 +206,7 @@ const Room = () => {
           </Dropdown>
 
           <Button type="primary" onClick={handleAddNew}>
-            + Add New Room Type
+            + Add New Room
           </Button>
         </Space>
       </div>
@@ -252,7 +257,7 @@ const Room = () => {
               <th>Room Name</th>
               <th>Price per night</th>
               <th>Status</th>
-              <th>image</th>
+              <th>360° View</th>
               <th>Actions</th>
             </tr>
           </thead>
@@ -285,17 +290,21 @@ const Room = () => {
                     )}
                   </td>
                   <td>
-                    {room.room_type.image ? (
-                      <img
-                        src={`${BaseUrl}${room.room_type.image}`}
-                        alt={room.room_type.name || "Room"}
-                        className="room-type-photo"
-                      />
-                    ) : (
-                      "-"
-                    )}
+                    <RoomPreview
+                      className="admin-room-preview"
+                      image={getRoomPreviewImage(room)}
+                      alt={room.room_type?.name || "Room"}
+                      name={room.room_type?.name || `Room ${room.room_number}`}
+                    />
                   </td>
                   <td className="actions">
+                    <button
+                      className="btn-preview"
+                      onClick={() => setPreviewRoom(room)}
+                      type="button"
+                    >
+                      ◉ View 360
+                    </button>
                     <button
                       className="btn-edit"
                       onClick={() => handleEdit(room)}
@@ -397,6 +406,20 @@ const Room = () => {
             </Col>
           </Row>
 
+          <div className="room-form-preview">
+            <div className="room-form-preview-copy">
+              <span>ROOM VIEW</span>
+              <strong>{selectedRoomType?.name || "Select a room type to preview"}</strong>
+              <small>Drag the preview or use the controls to check the room view before saving.</small>
+            </div>
+            <RoomPreview
+              className="admin-room-form-preview"
+              image={selectedRoomType?.image ? `${BaseUrl}${selectedRoomType.image}` : "/imageCover/cover.webp"}
+              alt={selectedRoomType?.name || "Room preview"}
+              name={selectedRoomType?.name || "Room preview"}
+            />
+          </div>
+
           <Row gutter={16}>
             <Col span={12}>
               <Form.Item
@@ -468,6 +491,32 @@ const Room = () => {
             </Space>
           </Form.Item>
         </Form>
+      </Modal>
+
+      <Modal
+        title={`360° Room View${previewRoom ? ` · Room ${previewRoom.room_number}` : ""}`}
+        open={Boolean(previewRoom)}
+        onCancel={() => setPreviewRoom(null)}
+        footer={null}
+        width={640}
+        className="room-view-modal"
+      >
+        {previewRoom && (
+          <div className="room-view-modal-content">
+            <RoomPreview
+              className="admin-room-viewer"
+              image={getRoomPreviewImage(previewRoom)}
+              alt={previewRoom.room_type?.name || "Room"}
+              name={previewRoom.room_type?.name || `Room ${previewRoom.room_number}`}
+            />
+            <div className="room-view-modal-meta">
+              <div><span>Room</span><strong>#{previewRoom.room_number}</strong></div>
+              <div><span>Room type</span><strong>{previewRoom.room_type?.name || "—"}</strong></div>
+              <div><span>Status</span><strong>{previewRoom.status || "—"}</strong></div>
+              <div><span>Floor</span><strong>{previewRoom.floor || "—"}</strong></div>
+            </div>
+          </div>
+        )}
       </Modal>
     </div>
   );

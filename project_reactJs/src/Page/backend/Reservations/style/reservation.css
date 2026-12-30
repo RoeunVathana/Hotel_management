@@ -704,6 +704,40 @@ body.light-mode .dashboard {
   }
 }
 
+/* Reservation workspace refresh */
+.reservation-page {
+  min-height: 100%;
+  background: transparent;
+  color: var(--hotel-ink, #153246);
+}
+
+.reservation-container { width: 100%; max-width: none; padding: 0 0 48px; }
+.reservation-header, .reservation-filter, .reservation-table-wrapper { border-color: var(--hotel-line, #dfe9e7); background: color-mix(in srgb, var(--hotel-card, #fff) 94%, transparent); box-shadow: var(--hotel-shadow, 0 18px 42px rgba(22,56,68,.075)); }
+.reservation-header { min-height: 90px; border-radius: 20px; }
+.reservation-title h1, .reservation-table th, .booking-id, .guest-info strong, .room-info strong, .amount-info strong { color: var(--hotel-ink, #153246); }
+.reservation-title p, .filter-label, .channel-filter, .guest-info span, .room-info span, .stay-info span { color: var(--hotel-muted, #758893); }
+.title-icon { background: color-mix(in srgb, var(--hotel-teal, #0b8795) 14%, var(--hotel-card, #fff)); color: var(--hotel-teal, #0b8795); }
+.create-booking-btn { background: linear-gradient(135deg, var(--hotel-teal, #0b8795), var(--hotel-teal-dark, #076c78)); box-shadow: 0 10px 22px color-mix(in srgb, var(--hotel-teal, #0b8795) 22%, transparent); }
+.reservation-filter { border-radius: 17px; }
+.filter-btn { background: color-mix(in srgb, var(--hotel-card, #fff) 76%, #e8f2f0); color: var(--hotel-ink, #153246); }
+.filter-btn:hover { background: color-mix(in srgb, var(--hotel-teal, #0b8795) 10%, var(--hotel-card, #fff)); }
+.filter-btn.active { background: linear-gradient(135deg, var(--hotel-ink, #153246), #0b8795); }
+.reservation-table thead { background: color-mix(in srgb, var(--hotel-card, #fff) 84%, #eaf5f2); }
+.reservation-table th { border-color: var(--hotel-line, #dfe9e7); }
+.reservation-table td { border-color: var(--hotel-line, #dfe9e7); }
+.reservation-table tbody tr:hover { background: color-mix(in srgb, var(--hotel-teal, #0b8795) 6%, var(--hotel-card, #fff)); }
+.source-badge { border-color: var(--hotel-line, #dfe9e7); background: color-mix(in srgb, var(--hotel-card, #fff) 82%, #eef7f4); color: var(--hotel-teal-dark, #076c78); }
+.amount-info span { color: var(--hotel-teal, #0b8795); }
+
+body.dark-mode .reservation-page { background: transparent; color: var(--hotel-ink); }
+body.dark-mode .reservation-header,
+body.dark-mode .reservation-filter,
+body.dark-mode .reservation-table-wrapper { border-color: var(--hotel-line); background: color-mix(in srgb, var(--hotel-card) 95%, transparent); }
+body.dark-mode .reservation-table thead { background: #1a3640; }
+body.dark-mode .filter-btn { background: #1a3640; color: var(--hotel-ink); }
+body.dark-mode .select-wrapper select { border-color: var(--hotel-line); background: #1a3640; color: var(--hotel-ink); }
+body.dark-mode .reservation-table td { border-color: var(--hotel-line); }
+
 .reservation-employee-overlay {
   position: fixed;
   inset: 0;

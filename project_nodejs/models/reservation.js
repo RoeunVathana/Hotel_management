@@ -48,6 +48,7 @@ module.exports = (sequelize, DataTypes) => {
       total_guest: DataTypes.INTEGER,
       status: DataTypes.STRING,
       email: DataTypes.STRING,
+      phone_guest: DataTypes.STRING,
       guest_name: DataTypes.STRING,
       note: DataTypes.TEXT,
     },

@@ -168,7 +168,7 @@ const RoomType = () => {
     <div className="dashboard">
       <LightMode title="Room Type" />
 
-      <div className="d-flex justify-content-end align-items-center mb-3">
+      <div className="crud-toolbar-actions">
         <Space>
           <Dropdown menu={{ items, onClick: handleFilterChange }}>
             <Button>
