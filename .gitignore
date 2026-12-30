@@ -3,6 +3,7 @@ dist/
 .env
 .env.*
 !.env.example
+project_nodejs/config/config.json
 coverage/
 uploads/
 project_nodejs/public/image/*
