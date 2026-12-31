@@ -44,9 +44,11 @@ const getPublicRooms = async (req, res) => {
     const { check_in_date, check_out_date } = req.query;
     const bookedRoomIds = await getBookedRoomIds(check_in_date, check_out_date);
     const hasDateRange = dateIsValid(check_in_date) && dateIsValid(check_out_date);
-    const where = hasDateRange
-      ? { status: { [Op.notIn]: ["Blocked", "Maintenance", "Maint"] } }
-      : { status: "Available" };
+    // Keep the public room catalogue consistent with the booking flow. A room
+    // can be booked when it is not explicitly blocked or under maintenance;
+    // date-overlap checks below still remove rooms reserved for the requested
+    // stay.
+    const where = { status: { [Op.notIn]: ["Blocked", "Maintenance", "Maint"] } };
 
     if (bookedRoomIds.length) {
       where.id = { [Op.notIn]: bookedRoomIds };
