@@ -6,7 +6,24 @@ const Sequelize = require('sequelize');
 const process = require('process');
 const basename = path.basename(__filename);
 const env = process.env.NODE_ENV || 'development';
-const config = require(__dirname + '/../config/config.json')[env];
+const configPath = path.join(__dirname, '../config/config.json');
+const cleanEnvValue = (value) => typeof value === 'string'
+  ? value.trim().replace(/^['"]|['"]$/g, '').replace(/,$/, '')
+  : value;
+const databaseDialect = cleanEnvValue(process.env.DB_DIALECT) || 'postgres';
+const configuredPort = Number(cleanEnvValue(process.env.DB_PORT));
+const environmentConfig = {
+  database: cleanEnvValue(process.env.DB_NAME) || 'hotel_management_db2',
+  username: cleanEnvValue(process.env.DB_USER) || 'postgres',
+  password: cleanEnvValue(process.env.DB_PASSWORD) || '',
+  host: cleanEnvValue(process.env.DB_HOST) || '127.0.0.1',
+  port: databaseDialect === 'postgres' && configuredPort === 3306 ? undefined : configuredPort || undefined,
+  dialect: databaseDialect,
+  logging: false,
+};
+const config = fs.existsSync(configPath)
+  ? require(configPath)[env]
+  : environmentConfig;
 const db = {};
 
 let sequelize;
